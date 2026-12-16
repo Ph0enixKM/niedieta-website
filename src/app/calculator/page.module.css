@@ -9,7 +9,7 @@
     position: absolute;
     inset: 0 0 auto;
     height: min(100%, 1100px);
-    background-image: radial-gradient(rgba(41, 46, 76, 0.2) 1.1px, transparent 1.4px);
+    background-image: radial-gradient(rgba(239, 230, 208, 0.13) 1.1px, transparent 1.4px);
     background-size: 26px 26px;
     -webkit-mask-image: radial-gradient(ellipse 72% 58% at 32% 22%, #000 12%, transparent 72%);
     mask-image: radial-gradient(ellipse 72% 58% at 32% 22%, #000 12%, transparent 72%);
@@ -27,12 +27,12 @@
 }
 
 .title {
-    margin: 0 0 20px;
+    margin: 0 0 34px;
     font-family: var(--font-title);
-    font-weight: 400;
+    font-weight: 800;
     font-size: clamp(2.3rem, 4.8vw, 3.9rem);
     line-height: 1.05;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.025em;
     animation: rise 1s var(--ease-out) both 0.1s;
 }
 
@@ -44,7 +44,7 @@
     font-weight: 400;
     font-size: var(--hand-in-title);
     line-height: 0.75;
-    letter-spacing: -0.055em;
+    letter-spacing: 0;
     vertical-align: -0.1em;
     white-space: nowrap;
     padding-right: 0.08em;
@@ -58,7 +58,7 @@
     bottom: -0.14em;
     width: 97%;
     height: 0.3em;
-    color: var(--sky-deep);
+    color: var(--sky);
     overflow: visible;
 }
 
@@ -96,10 +96,10 @@
 
 .formTitle {
     font-family: var(--font-title);
-    font-weight: 400;
+    font-weight: 800;
     font-size: clamp(1.35rem, 2.2vw, 1.7rem);
     line-height: 1.15;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.025em;
 }
 
 /* printed field labels */
@@ -355,10 +355,10 @@
 
 .resultsTitle {
     font-family: var(--font-title);
-    font-weight: 400;
+    font-weight: 800;
     font-size: clamp(1.6rem, 2.4vw, 2rem);
     line-height: 1.1;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.025em;
 }
 
 /* both messages share one cell, so swapping them never nudges the notes */

@@ -62,7 +62,7 @@
     font-weight: 400;
     font-size: var(--hand-in-title);
     line-height: 0.75;
-    letter-spacing: -0.055em;
+    letter-spacing: 0;
     vertical-align: -0.1em;
     white-space: nowrap;
 }
@@ -73,9 +73,13 @@
     text-wrap: balance;
 }
 
-/* the messenger: Kinga's messages on her side of the thread, in blue bubbles (so berry ink) */
+/* the messenger: Kinga's messages on her side of the thread, in sage bubbles (so wine ink) */
 .chat {
     margin-top: clamp(28px, 3.5vw, 40px);
+    --ink: var(--paper-ink);
+    --ink-soft: var(--paper-ink-soft);
+    --line: var(--paper-line);
+    color: var(--ink);
     max-width: 430px;
     border-radius: var(--round);
     background: var(--paper);
@@ -121,7 +125,7 @@
 
 .who {
     font-family: var(--font-title);
-    font-weight: 400;
+    font-weight: 800;
     font-size: 1.05rem;
 }
 
@@ -175,7 +179,7 @@
 
 .bubble h3 {
     font-family: var(--font-title);
-    font-weight: 400;
+    font-weight: 800;
     font-size: 1.04rem;
     line-height: 1.3;
 }

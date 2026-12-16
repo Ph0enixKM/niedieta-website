@@ -1,31 +1,45 @@
 :root {
-    --cream: #f5f0e4;
-    --cream-deep: #ebe2ce;
-    --paper: #fcf9f2;
-    --sky: #bfcfd9;
-    --sky-soft: #dae4ea;
-    --sky-deep: #9cb3c3;
-    /* the site's primary button colour */
-    --surface-deep: #627fa2;
-    --berry: #292e4c;
-    --berry-soft: #474d75;
-    --berry-deep: #1c2036;
-    /* espresso: dark-stained oak. The ink on cream and paper and the stain on every wooden surface; text on
-       anything blue keeps berry */
+    /* Styl 1 (issue #20): "Bootzy TM" + "Shalala" on dark green, reeded-glass texture. The page is a deep
+       moss green written in cream; the lily from the reference supplies a wine accent */
+    --forest: #27301c;
+    --forest-deep: #1a2113;
+    --forest-soft: #34402a;
+    --moss: #4b5a31;
+    --cream: #efe6d0;
+    --cream-deep: #ddd0b3;
+    --paper: #f8f2e4;
+    /* the old blue roles, re-cut in sage: highlights, markers, the footer and the light notes */
+    --sky: #b4bd8a;
+    --sky-soft: #d3d8b4;
+    --sky-deep: #8c9a5a;
+    /* the site's primary button colour: the lily's wine */
+    --surface-deep: #7b2a3b;
+    /* berry is now the lily's dark wine: the ink on anything sage (where blue used to be) */
+    --berry: #4c1424;
+    --berry-soft: #6e3343;
+    --berry-deep: #330c18;
+    /* espresso: dark-stained oak. Still the ink on cream and paper and the stain on every wooden surface */
     --espresso: #1c0f08;
     --espresso-soft: #685346;
-    --ink: var(--espresso);
-    --ink-soft: var(--espresso-soft);
-    --line: rgba(28, 15, 8, 0.12);
+    /* on the green page everything is written in cream */
+    --ink: var(--cream);
+    --ink-soft: #c8c3a8;
+    --line: rgba(239, 230, 208, 0.16);
+    /* paper surfaces reset --ink / --ink-soft / --line to these: espresso on cream and paper */
+    --paper-ink: var(--espresso);
+    --paper-ink-soft: var(--espresso-soft);
+    --paper-line: rgba(28, 15, 8, 0.12);
 
     --font-brand: var(--font-tan), Georgia, serif;
-    --font-hand: var(--font-kinga), var(--font-hand-fallback), "Segoe Script", cursive;
+    /* "Shalala" stand-in: Parisienne, a looped monoline script */
+    --font-hand: var(--font-parisienne), "Segoe Script", cursive;
     --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
     --font-wide: var(--font-garet), var(--font-sans);
-    --font-title: var(--font-cal), var(--font-wide);
-    /* Kinga's letters are small for their em box and float above the baseline: inside a Cal Sans title they are
-       scaled up to Cal's x-height, packed tighter and dropped back onto the line */
-    --hand-in-title: 1.38em;
+    /* "Bootzy TM" stand-in: Bricolage Grotesque ExtraBold */
+    --font-title: var(--font-bricolage), var(--font-wide);
+    /* Parisienne ("Shalala" stand-in) is small for its em box: inside a title it is scaled up to the
+       title's x-height */
+    --hand-in-title: 1.3em;
 
     --container: 1200px;
     --gutter: clamp(18px, 4.5vw, 44px);
@@ -42,9 +56,28 @@
 
     --shadow-card:
         0 1px 0 rgba(255, 255, 255, 0.75) inset,
-        0 34px 60px -42px rgba(41, 46, 76, 0.5),
-        0 10px 24px -18px rgba(41, 46, 76, 0.22);
+        0 34px 60px -38px rgba(6, 10, 3, 0.8),
+        0 10px 24px -18px rgba(6, 10, 3, 0.45);
     --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.18 0 0 0 0 0.3 0 0 0 0.075 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    /* the dark green "reeded glass" of the reference: a checker of glass blocks, each one ribbed vertically
+       and catching a band of light, over a fine grain. Pure CSS, layered by .textured */
+    --reeds:
+        repeating-linear-gradient(
+            90deg,
+            rgba(220, 235, 170, 0.045) 0 1px,
+            rgba(220, 235, 170, 0) 1px 3px,
+            rgba(0, 0, 0, 0.09) 3px 4.5px,
+            rgba(0, 0, 0, 0) 4.5px 6px
+        );
+    --blocks:
+        linear-gradient(
+            rgba(0, 0, 0, 0.16),
+            rgba(200, 220, 140, 0.07) 22%,
+            rgba(0, 0, 0, 0) 40%,
+            rgba(200, 220, 140, 0.05) 62%,
+            rgba(0, 0, 0, 0.18)
+        ) 0 0 / 132px 132px,
+        conic-gradient(rgba(0, 0, 0, 0.13) 25%, rgba(0, 0, 0, 0) 0 50%, rgba(0, 0, 0, 0.13) 0 75%, rgba(0, 0, 0, 0) 0) 0 0 / 264px 264px;
     /* espresso-stained oak, fine and straight-grained: seamless tiles drawn at 2x, with the grain running
        down (--oak-v, 512 × 1024) or across (--oak-h, 1024 × 512); size them with --oak-v-size / --oak-h-size */
     --oak-v: url("./textures/oak-v.webp");
@@ -69,7 +102,12 @@ html {
 
 body {
     min-height: 100vh;
-    background: var(--cream) var(--grain);
+    background:
+        radial-gradient(120% 70% at 50% 0%, rgba(122, 140, 70, 0.22), rgba(122, 140, 70, 0) 70%),
+        var(--grain),
+        var(--reeds),
+        var(--blocks),
+        var(--forest);
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: 17px;
@@ -115,7 +153,7 @@ ol {
 }
 
 :focus-visible {
-    outline: 2.5px solid var(--berry);
+    outline: 2.5px solid var(--sky);
     outline-offset: 3px;
     border-radius: 6px;
 }
@@ -142,18 +180,19 @@ ol {
 
 .h2 {
     font-family: var(--font-title);
-    font-weight: 400;
+    font-weight: 800;
     font-size: clamp(1.9rem, 3.6vw, 2.85rem);
-    line-height: 1.1;
-    letter-spacing: -0.005em;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
     text-wrap: balance;
 }
 
 .hand {
     font-family: var(--font-hand);
     font-weight: 400;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
 }
+
 
 .lead {
     font-family: var(--font-wide);
@@ -181,7 +220,7 @@ ol {
     font-family: var(--font-sans);
     font-weight: 600;
     font-size: 1rem;
-    letter-spacing: -0.005em;
+    letter-spacing: 0;
     white-space: nowrap;
     transition:
         transform 0.45s var(--ease-spring),
@@ -214,14 +253,15 @@ ol {
 .btn-deep {
     --btn-face: var(--surface-deep);
     --btn-wall: oklch(from var(--btn-face) calc(l - 0.12) c h);
-    --btn-fg: #fff;
+    --btn-fg: var(--cream);
 }
 
 .btn-bright {
     --btn-face: oklch(from var(--surface, var(--cream)) min(l + 0.08, 0.99) calc(c * 0.6) h);
     --btn-wall: oklch(from var(--surface, var(--cream)) calc(l - 0.06) c h);
-    /* lettered in the ink of wherever it sits: espresso on cream and paper, berry on blue */
-    --btn-fg: var(--ink);
+    /* a cream key on the green page, so espresso; a surface whose own ink differs (wine on sage or on the
+       wine card) sets --btn-bright-ink */
+    --btn-fg: var(--btn-bright-ink, var(--espresso));
 }
 
 .btn-deep,
@@ -233,10 +273,10 @@ ol {
     );
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.55),
-        inset 0 -2px 3px rgba(41, 46, 76, 0.06),
+        inset 0 -2px 3px rgba(8, 12, 4, 0.06),
         0 var(--btn-depth) 0 var(--btn-wall),
-        0 calc(var(--btn-depth) + 1px) 2px rgba(28, 32, 54, 0.14),
-        0 16px 24px -10px rgba(28, 32, 54, 0.3);
+        0 calc(var(--btn-depth) + 1px) 2px rgba(8, 12, 4, 0.14),
+        0 16px 24px -10px rgba(8, 12, 4, 0.3);
     text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
     transition:
         transform 0.2s var(--ease-out),
@@ -250,11 +290,11 @@ ol {
 
 /* light lettering on the deep key sits pressed into it, lit from above */
 .btn-deep {
-    text-shadow: 0 -1px 0 rgba(28, 32, 54, 0.35);
+    text-shadow: 0 -1px 0 rgba(40, 6, 14, 0.45);
 }
 
 .btn-deep svg {
-    filter: drop-shadow(0 -1px 0 rgba(28, 32, 54, 0.35));
+    filter: drop-shadow(0 -1px 0 rgba(40, 6, 14, 0.45));
 }
 
 .btn-deep:hover,
@@ -262,10 +302,10 @@ ol {
     transform: translateY(-1px);
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.6),
-        inset 0 -2px 3px rgba(41, 46, 76, 0.06),
+        inset 0 -2px 3px rgba(8, 12, 4, 0.06),
         0 calc(var(--btn-depth) + 1px) 0 var(--btn-wall),
-        0 calc(var(--btn-depth) + 2px) 2px rgba(28, 32, 54, 0.14),
-        0 20px 28px -10px rgba(28, 32, 54, 0.32);
+        0 calc(var(--btn-depth) + 2px) 2px rgba(8, 12, 4, 0.14),
+        0 20px 28px -10px rgba(8, 12, 4, 0.32);
 }
 
 /* pressed: the key sinks onto its wall */
@@ -275,10 +315,10 @@ ol {
     transition-duration: 0.06s;
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.35),
-        inset 0 2px 4px rgba(41, 46, 76, 0.12),
+        inset 0 2px 4px rgba(8, 12, 4, 0.12),
         0 1px 0 var(--btn-wall),
-        0 2px 1px rgba(28, 32, 54, 0.16),
-        0 6px 10px -6px rgba(28, 32, 54, 0.3);
+        0 2px 1px rgba(8, 12, 4, 0.16),
+        0 6px 10px -6px rgba(8, 12, 4, 0.3);
 }
 
 .btn-small {
@@ -355,13 +395,13 @@ ol {
     }
 }
 
-/* marker highlight behind words */
+/* marker highlight behind words: a stroke of the lily's wine under cream lettering */
 .marker {
     background-image: linear-gradient(
         100deg,
         transparent 0.4em,
-        color-mix(in srgb, var(--sky) 85%, transparent) 0.6em,
-        color-mix(in srgb, var(--sky) 90%, transparent) calc(100% - 0.6em),
+        color-mix(in srgb, var(--surface-deep) 85%, transparent) 0.6em,
+        color-mix(in srgb, var(--surface-deep) 92%, transparent) calc(100% - 0.6em),
         transparent calc(100% - 0.35em)
     );
     background-repeat: no-repeat;

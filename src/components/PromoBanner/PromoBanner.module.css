@@ -12,7 +12,7 @@
     border-radius: 999px;
     background: var(--berry);
     color: var(--cream);
-    box-shadow: 0 24px 40px -20px rgba(28, 32, 54, 0.8);
+    box-shadow: 0 24px 40px -20px rgba(4, 7, 2, 0.85);
     transform: translateX(-50%);
     animation: promo-in 0.8s var(--ease-spring) both 1.2s;
 }

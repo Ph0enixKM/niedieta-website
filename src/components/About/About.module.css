@@ -29,7 +29,7 @@
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
-    box-shadow: 0 18px 34px -22px rgba(28, 32, 54, 0.7);
+    box-shadow: 0 18px 34px -22px rgba(4, 7, 2, 0.8);
 }
 
 .avatarRing {
@@ -59,7 +59,7 @@
     top: 40%;
     width: clamp(70px, 8vw, 110px);
     height: auto;
-    color: var(--sky-deep);
+    color: var(--sky);
     overflow: visible;
     transform: rotate(-64deg);
 }
@@ -85,9 +85,9 @@
     text-wrap: pretty;
 }
 
-/* written over the blue highlight, so it stays berry */
+/* written over the wine highlight, in cream */
 .small :global(.marker) {
-    color: var(--berry);
+    color: var(--cream);
     font-weight: 500;
 }
 
@@ -112,7 +112,7 @@
 /* her qualifications: underlined like a note in the margin, and a link to the diploma once one is set */
 .credential {
     text-decoration: underline;
-    text-decoration-color: var(--sky-deep);
+    text-decoration-color: var(--sky);
     text-decoration-thickness: 0.09em;
     text-underline-offset: 0.2em;
 }

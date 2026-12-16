@@ -15,11 +15,11 @@
     font-weight: 400;
     font-size: var(--hand-in-title);
     line-height: 0.75;
-    letter-spacing: -0.055em;
+    letter-spacing: 0;
     vertical-align: -0.1em;
     white-space: nowrap;
-    /* written over the blue highlight, so it stays berry */
-    color: var(--berry);
+    /* cream script over a stroke of the lily's wine */
+    color: var(--cream);
 }
 
 .now::before {
@@ -31,7 +31,7 @@
     top: 38%;
     height: 0.5em;
     border-radius: 0.2em;
-    background: color-mix(in srgb, var(--sky) 90%, transparent);
+    background: color-mix(in srgb, var(--surface-deep) 92%, transparent);
     transform: rotate(-1.5deg);
 }
 
@@ -80,6 +80,10 @@
 
 .card {
     --surface: var(--paper);
+    --ink: var(--paper-ink);
+    --ink-soft: var(--paper-ink-soft);
+    --line: var(--paper-line);
+    color: var(--ink);
     position: relative;
     display: flex;
     flex-direction: column;
@@ -99,26 +103,30 @@
 }
 
 .featured {
-    /* a light key reads best on the dark card, lettered in the card's own berry */
+    /* the lily's wine card: written in cream, its light key lettered in the card's own wine */
     --surface: var(--cream);
-    --ink: var(--berry);
+    --ink: var(--cream);
+    --ink-soft: color-mix(in srgb, var(--cream) 78%, transparent);
+    --btn-bright-ink: var(--berry);
     margin-block: -20px;
     padding-block: 54px 50px;
     color: var(--cream);
     background:
-        radial-gradient(120% 60% at 85% 0%, rgba(191, 207, 217, 0.22), transparent 60%),
-        radial-gradient(90% 50% at 0% 100%, rgba(191, 207, 217, 0.12), transparent 60%),
-        var(--berry);
-    border-color: transparent;
-    box-shadow: 0 50px 80px -46px rgba(28, 32, 54, 0.9);
+        radial-gradient(120% 60% at 85% 0%, rgba(214, 120, 140, 0.26), transparent 60%),
+        radial-gradient(90% 50% at 0% 100%, rgba(180, 189, 138, 0.12), transparent 60%),
+        linear-gradient(170deg, #6a2133, var(--berry) 70%);
+    border-color: rgba(239, 230, 208, 0.14);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 220, 228, 0.18),
+        0 50px 80px -40px rgba(4, 7, 2, 0.95);
 }
 
 .name {
     font-family: var(--font-title);
-    font-weight: 400;
+    font-weight: 800;
     font-size: clamp(1.55rem, 2vw, 1.95rem);
     line-height: 1.12;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.025em;
     text-wrap: balance;
 }
 
@@ -357,10 +365,10 @@
 
 .shelfTitle {
     font-family: var(--font-title);
-    font-weight: 400;
+    font-weight: 800;
     font-size: clamp(1.8rem, 2.6vw, 2.3rem);
     line-height: 1.05;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.025em;
 }
 
 .shelfIntro p {
@@ -377,6 +385,10 @@
 
 .book {
     --surface: var(--paper);
+    --ink: var(--paper-ink);
+    --ink-soft: var(--paper-ink-soft);
+    --line: var(--paper-line);
+
     display: grid;
     grid-template-columns: 100px minmax(0, 1fr);
     align-items: center;
@@ -394,7 +406,7 @@
     display: block;
     overflow: hidden;
     border-radius: 10px;
-    box-shadow: 0 16px 30px -18px rgba(28, 32, 54, 0.6);
+    box-shadow: 0 16px 30px -18px rgba(4, 7, 2, 0.6);
     transform: rotate(-3deg);
     transition: transform 0.5s var(--ease-spring);
 }
@@ -411,10 +423,10 @@
 
 .bookBody h4 {
     font-family: var(--font-title);
-    font-weight: 400;
+    font-weight: 800;
     font-size: 1.3rem;
     line-height: 1.15;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.025em;
 }
 
 .bookBody p {

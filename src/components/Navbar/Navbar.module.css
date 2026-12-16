@@ -28,9 +28,9 @@
 
 .scrolled .bar,
 .open .bar {
-    background: color-mix(in srgb, var(--cream) 80%, transparent);
+    background: color-mix(in srgb, var(--forest-deep) 78%, transparent);
     border-color: var(--line);
-    box-shadow: 0 18px 40px -30px rgba(28, 32, 54, 0.55);
+    box-shadow: 0 18px 40px -26px rgba(4, 7, 2, 0.8);
     backdrop-filter: blur(16px) saturate(1.2);
     -webkit-backdrop-filter: blur(16px) saturate(1.2);
 }
@@ -61,8 +61,8 @@
 }
 
 .link:hover {
-    color: var(--berry);
-    background: rgba(191, 207, 217, 0.35);
+    color: var(--cream);
+    background: rgba(180, 189, 138, 0.16);
 }
 
 .link[aria-current="true"] {
@@ -76,7 +76,7 @@
     bottom: 0;
     width: calc(100% - 24px);
     height: 7px;
-    color: var(--sky-deep);
+    color: var(--sky);
     overflow: visible;
     pointer-events: none;
 }
@@ -133,8 +133,8 @@
 }
 
 .menuButton:hover {
-    color: var(--berry);
-    background: rgba(191, 207, 217, 0.45);
+    color: var(--cream);
+    background: rgba(180, 189, 138, 0.16);
 }
 
 .menuButton svg {
@@ -148,9 +148,9 @@
     margin: 10px 0 0 auto;
     padding: 18px;
     border-radius: 28px;
-    background: color-mix(in srgb, var(--cream) 94%, transparent);
+    background: color-mix(in srgb, var(--forest-deep) 95%, transparent);
     border: 1px solid var(--line);
-    box-shadow: 0 30px 60px -36px rgba(28, 32, 54, 0.6);
+    box-shadow: 0 30px 60px -30px rgba(4, 7, 2, 0.85);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     animation: sheet-in 0.45s var(--ease-out);

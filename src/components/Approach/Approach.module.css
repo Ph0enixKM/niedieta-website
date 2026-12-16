@@ -50,7 +50,7 @@
     top: 36%;
     width: 116%;
     height: 0.42em;
-    color: var(--sky-deep);
+    color: var(--sky);
     overflow: visible;
     pointer-events: none;
 }
@@ -71,10 +71,10 @@
 .gainsTitle {
     margin-bottom: 10px;
     font-family: var(--font-title);
-    font-weight: 400;
+    font-weight: 800;
     font-size: clamp(1.35rem, 2.2vw, 1.7rem);
     line-height: 1.15;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.025em;
     text-wrap: balance;
 }
 

@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Parisienne } from "next/font/google";
 import localFont from "next/font/local";
 import RevealObserver from "@/components/Reveal/RevealObserver";
 import "./globals.css";
@@ -18,10 +19,12 @@ const garet = localFont({
     display: "swap",
 });
 
-// Cal Sans (OFL, github.com/calcom/font), subset to Latin + Latin Extended-A for Polish: every title on the site
-const cal = localFont({
-    src: "./fonts/cal-sans.woff2",
-    variable: "--font-cal",
+// Styl 1 (issue #20): "Bootzy TM" isn't freely licensed, so titles use its closest free match, Bricolage
+// Grotesque (OFL) in ExtraBold - the only weight loaded, so every title renders in it
+const bricolage = Bricolage_Grotesque({
+    subsets: ["latin", "latin-ext"],
+    weight: "800",
+    variable: "--font-bricolage",
     display: "swap",
 });
 
@@ -32,20 +35,12 @@ const geist = localFont({
     display: "swap",
 });
 
-// Kinga's own handwriting: letters, digits and . , : ; ! ?. Anything else
-// (dashes, quotes, …) falls through to a tiny subset of Playwrite PL.
-const kinga = localFont({
-    src: "./fonts/kinga.woff2",
-    variable: "--font-kinga",
+// "Shalala" stand-in: Parisienne (OFL), a looped monoline script with Polish diacritics
+const parisienne = Parisienne({
+    subsets: ["latin", "latin-ext"],
+    weight: "400",
+    variable: "--font-parisienne",
     display: "swap",
-});
-
-const handFallback = localFont({
-    src: "./fonts/hand-fallback.woff2",
-    variable: "--font-hand-fallback",
-    weight: "100 400",
-    display: "swap",
-    preload: false,
 });
 
 const description =
@@ -72,11 +67,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-    themeColor: "#f5f0e4",
+    themeColor: "#27301c",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-    const fonts = [tan, garet, cal, geist, kinga, handFallback].map((font) => font.variable).join(" ");
+    const fonts = [tan, garet, bricolage, geist, parisienne].map((font) => font.variable).join(" ");
 
     return (
         <html lang="pl" className={fonts} data-scroll-behavior="smooth" suppressHydrationWarning>

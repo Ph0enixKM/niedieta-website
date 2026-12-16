@@ -21,6 +21,10 @@
     height: 100%;
     padding: 30px 28px 28px;
     border-radius: 28px;
+    --ink: var(--paper-ink);
+    --ink-soft: var(--paper-ink-soft);
+    --line: var(--paper-line);
+    color: var(--ink);
     background: var(--paper);
     border: 1px solid var(--line);
     rotate: var(--tilt);
@@ -28,7 +32,7 @@
         rotate 0.6s var(--ease-spring),
         translate 0.6s var(--ease-spring),
         box-shadow 0.4s ease;
-    box-shadow: 0 30px 50px -40px rgba(28, 32, 54, 0.5);
+    box-shadow: 0 30px 50px -40px rgba(4, 7, 2, 0.8);
 }
 
 .card:hover {
@@ -115,7 +119,8 @@
 .name {
     font-family: var(--font-hand);
     font-weight: 400;
-    font-size: 1.35rem;
+    font-size: 1.7rem;
+    line-height: 1.2;
 }
 
 .context {

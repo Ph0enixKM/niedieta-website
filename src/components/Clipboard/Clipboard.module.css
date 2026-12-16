@@ -60,6 +60,10 @@
 
 .sheet {
     --margin: clamp(16px, 3vw, 38px);
+    --ink: var(--paper-ink);
+    --ink-soft: var(--paper-ink-soft);
+    --line: var(--paper-line);
+    color: var(--ink);
     position: relative;
     /* clear the clip's jaw, which bites calc(var(--clip-unit) * 39) into the sheet */
     padding: calc(var(--clip-unit) * 39 + 24px) clamp(22px, 4vw, 44px) clamp(26px, 3.4vw, 36px)
