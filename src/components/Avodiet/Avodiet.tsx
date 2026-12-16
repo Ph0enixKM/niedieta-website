@@ -31,7 +31,7 @@ export default function Avodiet() {
                         Wszystko, czego potrzebujesz w trakcie naszej współpracy, masz pod ręką.
                     </p>
 
-                    <div className={styles.chat} data-reveal style={{ "--d": 240 } as CSSProperties}>
+                    <div className={`${styles.chat} on-paper`} data-reveal style={{ "--d": 240 } as CSSProperties}>
                         <header className={styles.chatHead}>
                             <span className={styles.avatar}>
                                 {/* eslint-disable-next-line @next/next/no-img-element */}

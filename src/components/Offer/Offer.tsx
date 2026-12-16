@@ -74,7 +74,7 @@ export default function Offer() {
                     </div>
                     <ul className={styles.books}>
                         {EBOOKS.map((book, i) => (
-                            <li key={book.title} className={styles.book} data-reveal style={{ "--d": 80 + i * 140 } as CSSProperties}>
+                            <li key={book.title} className={`${styles.book} on-paper`} data-reveal style={{ "--d": 80 + i * 140 } as CSSProperties}>
                                 <a href={book.href} className={styles.cover} aria-label={`${book.title} - zobacz e-book`}>
                                     <Image src={book.cover} alt="" width={905} height={1280} sizes="120px" />
                                 </a>

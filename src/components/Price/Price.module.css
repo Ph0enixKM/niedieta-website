@@ -13,9 +13,10 @@
 
 .amount {
     font-family: var(--font-title);
+    font-weight: 900;
     font-size: clamp(2.2rem, 3vw, 2.7rem);
     line-height: 1;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.03em;
 }
 
 .currency {
@@ -31,6 +32,7 @@
 
 .old {
     font-family: var(--font-title);
+    font-weight: 900;
     font-size: 1.3rem;
     opacity: 0.55;
     text-decoration-thickness: 2px;

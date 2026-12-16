@@ -1,6 +1,6 @@
-/* a blue surface, so it keeps berry ink */
+/* the deepest burgundy: ivory text, gold titles */
 .footer {
-    --ink: var(--berry);
+    --ink: var(--ivory);
     position: relative;
     color: var(--ink);
 }
@@ -9,12 +9,12 @@
     display: block;
     width: 100%;
     height: clamp(26px, 3.4vw, 48px);
-    background: var(--sky) var(--grain);
+    background: var(--velvet), var(--wine-deep);
 }
 
 .body {
     margin-top: -1px;
-    background: var(--sky) var(--grain);
+    background: var(--velvet), var(--wine-deep);
     overflow: hidden;
 }
 
@@ -27,10 +27,11 @@
 
 .ctaTitle {
     font-family: var(--font-title);
-    font-weight: 400;
+    font-weight: 900;
     font-size: clamp(2.1rem, 4.2vw, 3.4rem);
     line-height: 1.1;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.03em;
+    color: var(--title);
     text-wrap: balance;
 }
 
@@ -39,19 +40,21 @@
     font-weight: 400;
     font-size: var(--hand-in-title);
     line-height: 0.75;
-    letter-spacing: -0.055em;
+    letter-spacing: -0.01em;
     vertical-align: -0.1em;
     white-space: nowrap;
+    margin-left: 0.08em;
+    color: var(--hand-ink);
 }
 
 .ctaText {
     margin-top: 16px;
     font-size: 1.1rem;
-    color: var(--berry-soft);
+    color: var(--ink-soft);
 }
 
 .ctaButtons {
-    --surface: var(--sky);
+    --surface: var(--wine-deep);
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -72,14 +75,14 @@
     grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.3fr);
     gap: 36px;
     padding: 44px 0 40px;
-    border-top: 1.5px dashed rgba(41, 46, 76, 0.25);
+    border-top: 1.5px dashed rgba(246, 234, 212, 0.2);
 }
 
 .brand p {
     max-width: 30ch;
     margin-top: 16px;
     font-size: 0.95rem;
-    color: var(--berry-soft);
+    color: var(--ink-soft);
 }
 
 .colTitle {
@@ -89,7 +92,8 @@
     font-size: 0.7rem;
     letter-spacing: 0.17em;
     text-transform: uppercase;
-    opacity: 0.72;
+    color: var(--gold);
+    opacity: 0.9;
 }
 
 .links {
@@ -107,7 +111,7 @@
 }
 
 .links a:hover {
-    text-decoration-color: var(--berry);
+    text-decoration-color: var(--gold);
 }
 
 .socials {
@@ -137,7 +141,9 @@
     height: 42px;
     flex-shrink: 0;
     border-radius: 50%;
-    background: var(--cream);
+    color: var(--gold);
+    background: var(--wine-raised);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 25%, transparent);
     transition:
         transform 0.45s var(--ease-spring),
         background-color 0.25s ease,
@@ -151,21 +157,21 @@
 
 .socials a:hover .socialIcon {
     transform: rotate(-10deg) scale(1.08);
-    background: var(--berry);
-    color: var(--cream);
+    background: var(--gold);
+    color: var(--berry-deep);
 }
 
 .mail {
     font-weight: 600;
     word-break: break-word;
     text-decoration: underline;
-    text-decoration-color: rgba(41, 46, 76, 0.35);
+    text-decoration-color: color-mix(in srgb, var(--gold) 55%, transparent);
     text-decoration-thickness: 2px;
     text-underline-offset: 4px;
 }
 
 .mail:hover {
-    text-decoration-color: var(--berry);
+    text-decoration-color: var(--gold);
 }
 
 .small {
@@ -180,7 +186,7 @@
     justify-content: space-between;
     gap: 8px 20px;
     padding: 18px 0 max(28px, env(safe-area-inset-bottom));
-    border-top: 1.5px dashed rgba(41, 46, 76, 0.25);
+    border-top: 1.5px dashed rgba(246, 234, 212, 0.2);
     font-size: 0.84rem;
     opacity: 0.78;
 }

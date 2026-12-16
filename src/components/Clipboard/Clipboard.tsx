@@ -15,7 +15,7 @@ export default function Clipboard({ className, sheetClassName, children, ...rest
     return (
         <div className={[styles.board, className].filter(Boolean).join(" ")} {...rest}>
             <Clip className={styles.clip} />
-            <div className={[styles.sheet, sheetClassName].filter(Boolean).join(" ")}>{children}</div>
+            <div className={[styles.sheet, "on-paper", sheetClassName].filter(Boolean).join(" ")}>{children}</div>
         </div>
     );
 }

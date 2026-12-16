@@ -1,6 +1,6 @@
 .familiar {
     position: relative;
-    color: var(--cream);
+    color: var(--ivory);
 }
 
 /* horizontal oak rails capping the vertical boards, lit from above */
@@ -63,7 +63,9 @@
     inset: 0;
     background:
         radial-gradient(80% 60% at 50% 0%, rgba(255, 214, 170, 0.07), rgba(255, 214, 170, 0) 70%),
-        linear-gradient(rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.26));
+        linear-gradient(rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.26)),
+        /* a mahogany cast, so the fence sits in the burgundy room */
+        linear-gradient(rgba(96, 14, 42, 0.32), rgba(96, 14, 42, 0.32));
     pointer-events: none;
 }
 
@@ -129,7 +131,7 @@
     width: 86px;
     height: 26px;
     margin-left: -43px;
-    background: color-mix(in srgb, var(--cream) 84%, transparent);
+    background: color-mix(in srgb, var(--butter-soft) 72%, transparent);
     border-left: 2px dotted rgba(28, 15, 8, 0.14);
     border-right: 2px dotted rgba(28, 15, 8, 0.14);
     transform: rotate(-4deg);

@@ -29,7 +29,7 @@
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
-    box-shadow: 0 18px 34px -22px rgba(28, 32, 54, 0.7);
+    box-shadow: 0 18px 34px -22px rgba(12, 2, 6, 0.7);
 }
 
 .avatarRing {
@@ -47,7 +47,7 @@
     font-weight: 400;
     font-size: clamp(2.1rem, 3.6vw, 3.1rem);
     line-height: 1.25;
-    color: var(--ink);
+    color: var(--hand-ink);
     transform: rotate(-3deg);
     transform-origin: left center;
 }
@@ -85,7 +85,7 @@
     text-wrap: pretty;
 }
 
-/* written over the blue highlight, so it stays berry */
+/* written over the butter highlight (.marker), so it takes deep wine */
 .small :global(.marker) {
     color: var(--berry);
     font-weight: 500;

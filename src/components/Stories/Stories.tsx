@@ -22,7 +22,7 @@ export default function Stories() {
                 <ul className={styles.list}>
                     {stories.map((story, i) => (
                         <li key={i} data-reveal style={{ "--d": 140 + i * 130 } as CSSProperties}>
-                            <figure className={styles.card} style={{ "--tilt": TILT[i % TILT.length] } as CSSProperties}>
+                            <figure className={`${styles.card} on-paper`} style={{ "--tilt": TILT[i % TILT.length] } as CSSProperties}>
                                 {story.placeholder && <span className={styles.placeholder}>Przykładowa opinia - podmień</span>}
                                 <span className={styles.quoteMark} aria-hidden="true">
                                     <MarkerBlob className={styles.quoteBlob} seed={40 + i} />

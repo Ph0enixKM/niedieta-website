@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, Zeyada } from "next/font/google";
 import localFont from "next/font/local";
 import RevealObserver from "@/components/Reveal/RevealObserver";
 import "./globals.css";
@@ -9,43 +10,26 @@ const tan = localFont({
     display: "swap",
 });
 
-const garet = localFont({
-    src: [
-        { path: "./fonts/garet-book.woff2", weight: "400", style: "normal" },
-        { path: "./fonts/garet-heavy.woff2", weight: "800", style: "normal" },
-    ],
-    variable: "--font-garet",
+// Styl 3 (issue #20): Inter Black for every title, Inter for the text, and Zeyada - the closest free
+// (OFL, with Polish letters) match for the "Secret Things" script - for the handwritten accents
+const interBlack = Inter({
+    subsets: ["latin", "latin-ext"],
+    weight: "900",
+    variable: "--font-inter-black",
     display: "swap",
 });
 
-// Cal Sans (OFL, github.com/calcom/font), subset to Latin + Latin Extended-A for Polish: every title on the site
-const cal = localFont({
-    src: "./fonts/cal-sans.woff2",
-    variable: "--font-cal",
+const inter = Inter({
+    subsets: ["latin", "latin-ext"],
+    variable: "--font-inter",
     display: "swap",
 });
 
-const geist = localFont({
-    src: "./fonts/geist-variable.woff2",
-    variable: "--font-geist",
-    weight: "100 900",
+const zeyada = Zeyada({
+    subsets: ["latin", "latin-ext"],
+    weight: "400",
+    variable: "--font-zeyada",
     display: "swap",
-});
-
-// Kinga's own handwriting: letters, digits and . , : ; ! ?. Anything else
-// (dashes, quotes, …) falls through to a tiny subset of Playwrite PL.
-const kinga = localFont({
-    src: "./fonts/kinga.woff2",
-    variable: "--font-kinga",
-    display: "swap",
-});
-
-const handFallback = localFont({
-    src: "./fonts/hand-fallback.woff2",
-    variable: "--font-hand-fallback",
-    weight: "100 400",
-    display: "swap",
-    preload: false,
 });
 
 const description =
@@ -72,11 +56,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-    themeColor: "#f5f0e4",
+    themeColor: "#3a1120",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-    const fonts = [tan, garet, cal, geist, kinga, handFallback].map((font) => font.variable).join(" ");
+    const fonts = [tan, interBlack, inter, zeyada].map((font) => font.variable).join(" ");
 
     return (
         <html lang="pl" className={fonts} data-scroll-behavior="smooth" suppressHydrationWarning>

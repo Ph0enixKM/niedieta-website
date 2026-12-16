@@ -15,11 +15,10 @@
     font-weight: 400;
     font-size: var(--hand-in-title);
     line-height: 0.75;
-    letter-spacing: -0.055em;
+    letter-spacing: -0.01em;
     vertical-align: -0.1em;
     white-space: nowrap;
-    /* written over the blue highlight, so it stays berry */
-    color: var(--berry);
+    color: var(--hand-ink);
 }
 
 .now::before {
@@ -28,10 +27,11 @@
     z-index: -1;
     left: -0.12em;
     right: -0.12em;
-    top: 38%;
-    height: 0.5em;
-    border-radius: 0.2em;
-    background: color-mix(in srgb, var(--sky) 90%, transparent);
+    top: auto;
+    bottom: -0.06em;
+    height: 0.09em;
+    border-radius: 0.1em;
+    background: var(--rose);
     transform: rotate(-1.5deg);
 }
 
@@ -74,20 +74,24 @@
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--berry);
-    background: var(--sky);
+    color: var(--butter);
+    background: var(--berry);
 }
 
+/* burgundy velvet cards, a shade raised off the page and edged in gold */
 .card {
-    --surface: var(--paper);
+    --surface: var(--wine-raised);
     position: relative;
     display: flex;
     flex-direction: column;
     width: 100%;
     padding: 34px clamp(22px, 2.4vw, 34px) 30px;
     border-radius: 32px;
-    background: var(--paper);
-    border: 1px solid var(--line);
+    background:
+        radial-gradient(120% 70% at 20% 0%, rgba(255, 228, 200, 0.06), transparent 60%),
+        var(--velvet),
+        var(--wine-raised);
+    border: 1px solid color-mix(in srgb, var(--gold) 22%, transparent);
     box-shadow: var(--shadow-card);
     transition:
         translate 0.5s var(--ease-spring),
@@ -98,27 +102,34 @@
     translate: 0 -4px;
 }
 
+/* the bestseller is butter - the bag against the burgundy in the reel - written in deep wine */
 .featured {
-    /* a light key reads best on the dark card, lettered in the card's own berry */
-    --surface: var(--cream);
+    --surface: var(--butter);
     --ink: var(--berry);
+    --ink-soft: var(--berry-soft);
+    --title: var(--berry);
+    --line: rgba(74, 15, 36, 0.16);
+    --focus: var(--berry);
+    --emboss: rgba(255, 255, 255, 0.5);
     margin-block: -20px;
     padding-block: 54px 50px;
-    color: var(--cream);
+    color: var(--berry);
     background:
-        radial-gradient(120% 60% at 85% 0%, rgba(191, 207, 217, 0.22), transparent 60%),
-        radial-gradient(90% 50% at 0% 100%, rgba(191, 207, 217, 0.12), transparent 60%),
-        var(--berry);
+        radial-gradient(120% 60% at 85% 0%, rgba(255, 252, 235, 0.7), transparent 60%),
+        radial-gradient(90% 50% at 0% 100%, rgba(214, 178, 88, 0.3), transparent 60%),
+        var(--grain),
+        var(--butter);
     border-color: transparent;
-    box-shadow: 0 50px 80px -46px rgba(28, 32, 54, 0.9);
+    box-shadow: 0 50px 80px -46px rgba(12, 2, 6, 0.9);
 }
 
 .name {
     font-family: var(--font-title);
-    font-weight: 400;
+    font-weight: 900;
     font-size: clamp(1.55rem, 2vw, 1.95rem);
     line-height: 1.12;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.03em;
+    color: var(--title);
     text-wrap: balance;
 }
 
@@ -138,7 +149,7 @@
     margin-top: 22px;
     padding: 4px;
     border-radius: 999px;
-    background: rgba(246, 240, 227, 0.12);
+    background: rgba(74, 15, 36, 0.08);
 }
 
 .length {
@@ -149,7 +160,7 @@
     font: inherit;
     font-size: 0.92rem;
     font-weight: 600;
-    color: var(--cream);
+    color: var(--berry);
     background: transparent;
     cursor: pointer;
     transition:
@@ -158,16 +169,16 @@
 }
 
 .length:hover {
-    background: rgba(246, 240, 227, 0.1);
+    background: rgba(74, 15, 36, 0.08);
 }
 
 .length[aria-checked="true"] {
-    color: var(--berry);
-    background: var(--cream);
+    color: var(--butter);
+    background: var(--berry);
 }
 
 .length:focus-visible {
-    outline: 2px solid var(--sky);
+    outline: 2px solid var(--berry);
     outline-offset: 2px;
 }
 
@@ -182,17 +193,17 @@
     letter-spacing: 0.04em;
     text-transform: uppercase;
     white-space: nowrap;
-    color: var(--berry);
-    background: var(--sky);
+    color: var(--butter);
+    background: var(--wine-bright);
     transform: translate(-50%, -60%);
     pointer-events: none;
 }
 
 /* savings of a longer cooperation against paying for 1 month at a time - a price tag hung next to the price */
 .saving {
-    --tag: var(--berry);
-    --tag-ink: var(--cream);
-    --tag-hole: var(--paper);
+    --tag: var(--butter);
+    --tag-ink: var(--berry);
+    --tag-hole: var(--wine-raised);
     /* hung above the "zł" of the price (see Price's tag) */
     position: absolute;
     bottom: 92%;
@@ -211,7 +222,7 @@
     transform: rotate(-12deg);
     transform-origin: 0 50%;
     pointer-events: none;
-    filter: drop-shadow(0 3px 4px rgba(28, 32, 54, 0.18));
+    filter: drop-shadow(0 3px 4px rgba(12, 2, 6, 0.18));
 }
 
 /* the hole the string would go through */
@@ -228,9 +239,9 @@
 }
 
 .featured .saving {
-    --tag: var(--sky);
-    --tag-ink: var(--berry);
-    --tag-hole: var(--berry);
+    --tag: var(--berry);
+    --tag-ink: var(--butter);
+    --tag-hole: var(--butter);
 }
 
 .price {
@@ -244,11 +255,11 @@
     flex: 1;
     margin-top: 22px;
     padding-top: 22px;
-    border-top: 1.5px dashed rgba(28, 15, 8, 0.18);
+    border-top: 1.5px dashed var(--line);
 }
 
 .featured .features {
-    border-color: rgba(246, 240, 227, 0.22);
+    border-color: rgba(74, 15, 36, 0.22);
 }
 
 .features li {
@@ -272,7 +283,8 @@
 }
 
 .featured .features svg {
-    background: var(--sky);
+    color: var(--butter);
+    background: var(--berry);
 }
 
 .trial {
@@ -305,7 +317,7 @@
 
 .trial a:hover {
     background: var(--berry);
-    color: var(--cream);
+    color: var(--butter);
 }
 
 .cta {
@@ -333,11 +345,13 @@
     margin-top: clamp(64px, 7vw, 96px);
     padding: clamp(24px, 3.2vw, 40px);
     border-radius: 32px;
-    color: var(--cream);
+    color: var(--ivory);
     background:
         /* satin finish, lit from the top-left */
         radial-gradient(90% 130% at 8% 0%, rgba(255, 224, 192, 0.11), rgba(255, 224, 192, 0) 60%),
         linear-gradient(rgba(255, 224, 192, 0.03), rgba(0, 0, 0, 0.16)),
+        /* mahogany cast, as on the fence above */
+        linear-gradient(rgba(96, 14, 42, 0.3), rgba(96, 14, 42, 0.3)),
         var(--oak-h) -240px -130px / var(--oak-h-size),
         var(--espresso);
     box-shadow:
@@ -357,16 +371,17 @@
 
 .shelfTitle {
     font-family: var(--font-title);
-    font-weight: 400;
+    font-weight: 900;
     font-size: clamp(1.8rem, 2.6vw, 2.3rem);
     line-height: 1.05;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.03em;
+    color: var(--title);
 }
 
 .shelfIntro p {
     margin-top: 10px;
     font-size: 0.96rem;
-    color: color-mix(in srgb, var(--cream) 74%, transparent);
+    color: color-mix(in srgb, var(--ivory) 78%, transparent);
 }
 
 .books {
@@ -394,7 +409,7 @@
     display: block;
     overflow: hidden;
     border-radius: 10px;
-    box-shadow: 0 16px 30px -18px rgba(28, 32, 54, 0.6);
+    box-shadow: 0 16px 30px -18px rgba(12, 2, 6, 0.6);
     transform: rotate(-3deg);
     transition: transform 0.5s var(--ease-spring);
 }
@@ -411,10 +426,10 @@
 
 .bookBody h4 {
     font-family: var(--font-title);
-    font-weight: 400;
+    font-weight: 900;
     font-size: 1.3rem;
     line-height: 1.15;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.03em;
 }
 
 .bookBody p {

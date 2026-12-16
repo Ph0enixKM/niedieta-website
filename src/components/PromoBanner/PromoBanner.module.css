@@ -10,9 +10,10 @@
     max-width: calc(100vw - 24px);
     padding: 6px 6px 6px 8px;
     border-radius: 999px;
-    background: var(--berry);
-    color: var(--cream);
-    box-shadow: 0 24px 40px -20px rgba(28, 32, 54, 0.8);
+    /* butter on the burgundy: the bag in the reel */
+    background: var(--butter);
+    color: var(--berry);
+    box-shadow: 0 24px 40px -20px rgba(12, 2, 6, 0.8);
     transform: translateX(-50%);
     animation: promo-in 0.8s var(--ease-spring) both 1.2s;
 }
@@ -26,15 +27,15 @@
 }
 
 .link b {
-    color: var(--sky);
+    color: var(--wine-bright);
 }
 
 .tag {
     flex-shrink: 0;
     padding: 6px 12px;
     border-radius: 999px;
-    background: var(--sky);
-    color: var(--berry);
+    background: var(--berry);
+    color: var(--butter);
     font-family: var(--font-wide);
     font-weight: 800;
     font-size: 0.68rem;
@@ -60,8 +61,8 @@
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    color: var(--cream);
-    background: rgba(246, 240, 227, 0.1);
+    color: var(--berry);
+    background: rgba(74, 15, 36, 0.08);
 }
 
 .close svg {

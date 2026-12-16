@@ -9,7 +9,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(rgba(41, 46, 76, 0.2) 1.1px, transparent 1.4px);
+    background-image: radial-gradient(rgba(246, 234, 212, 0.14) 1.1px, transparent 1.4px);
     background-size: 26px 26px;
     -webkit-mask-image: radial-gradient(ellipse 75% 70% at 62% 42%, #000 15%, transparent 72%);
     mask-image: radial-gradient(ellipse 75% 70% at 62% 42%, #000 15%, transparent 72%);
@@ -31,10 +31,11 @@
 
 .title {
     font-family: var(--font-title);
-    font-weight: 400;
+    font-weight: 900;
     font-size: clamp(2.6rem, 5vw, 4.2rem);
-    line-height: 1.08;
-    letter-spacing: -0.005em;
+    line-height: 1.04;
+    color: var(--title);
+    letter-spacing: -0.03em;
 }
 
 .row {
@@ -54,9 +55,9 @@
     font-weight: 400;
     font-size: var(--hand-in-title);
     line-height: 0.75;
-    letter-spacing: -0.055em;
-    vertical-align: -0.1em;
-    color: var(--ink);
+    letter-spacing: -0.01em;
+    vertical-align: -0.12em;
+    color: var(--hand-ink);
     padding-right: 0.08em;
     clip-path: inset(-40% 100% -60% -6%);
     animation: write 1.3s var(--ease-in-out) forwards;
@@ -69,7 +70,7 @@
     bottom: -0.12em;
     width: 97%;
     height: 0.3em;
-    color: var(--sky-deep);
+    color: var(--rose);
     overflow: visible;
 }
 
@@ -107,7 +108,8 @@
     top: -14%;
     width: 118%;
     height: 128%;
-    color: var(--sky);
+    color: var(--gold);
+    opacity: 0.75;
     overflow: visible;
     pointer-events: none;
 }
@@ -129,7 +131,7 @@
     aspect-ratio: 2268 / 1806;
     border-radius: 34px;
     overflow: hidden;
-    background: var(--cream-deep);
+    background: var(--wine-deep);
     box-shadow: var(--shadow-card);
     transform: rotate(1.4deg);
     animation: photo-in 1.2s var(--ease-out) both 0.15s;

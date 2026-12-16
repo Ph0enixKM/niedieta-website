@@ -70,7 +70,7 @@ export default function Familiar() {
                     <ul className={styles.cards}>
                         {PAINS.map((pain, i) => (
                             <li key={pain.icon} data-reveal style={{ "--d": 120 + i * 130 } as CSSProperties}>
-                                <div className={styles.card} style={{ "--tilt": TILT[i] } as CSSProperties}>
+                                <div className={`${styles.card} on-paper`} style={{ "--tilt": TILT[i] } as CSSProperties}>
                                     <span className={styles.tape} aria-hidden="true" />
                                     <span className={styles.icon}>
                                         <SketchRing className={styles.ring} seed={20 + i} strokeWidth={2} delay={450 + i * 130} />
