@@ -9,7 +9,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(rgba(41, 46, 76, 0.2) 1.1px, transparent 1.4px);
+    background-image: radial-gradient(rgba(244, 235, 221, 0.13) 1.1px, transparent 1.4px);
     background-size: 26px 26px;
     -webkit-mask-image: radial-gradient(ellipse 75% 70% at 62% 42%, #000 15%, transparent 72%);
     mask-image: radial-gradient(ellipse 75% 70% at 62% 42%, #000 15%, transparent 72%);
@@ -31,10 +31,11 @@
 
 .title {
     font-family: var(--font-title);
-    font-weight: 400;
-    font-size: clamp(2.6rem, 5vw, 4.2rem);
-    line-height: 1.08;
-    letter-spacing: -0.005em;
+    font-weight: var(--title-weight);
+    font-size: clamp(2.5rem, 4.7vw, 3.95rem);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    color: var(--title-ink);
 }
 
 .row {
@@ -56,7 +57,7 @@
     line-height: 0.75;
     letter-spacing: -0.055em;
     vertical-align: -0.1em;
-    color: var(--ink);
+    color: var(--cream);
     padding-right: 0.08em;
     clip-path: inset(-40% 100% -60% -6%);
     animation: write 1.3s var(--ease-in-out) forwards;
@@ -107,7 +108,8 @@
     top: -14%;
     width: 118%;
     height: 128%;
-    color: var(--sky);
+    /* the terracotta of the mug on the reference tile */
+    color: var(--terracotta);
     overflow: visible;
     pointer-events: none;
 }

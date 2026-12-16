@@ -1,31 +1,53 @@
 :root {
-    --cream: #f5f0e4;
-    --cream-deep: #ebe2ce;
-    --paper: #fcf9f2;
-    --sky: #bfcfd9;
-    --sky-soft: #dae4ea;
-    --sky-deep: #9cb3c3;
-    /* the site's primary button colour */
-    --surface-deep: #627fa2;
-    --berry: #292e4c;
-    --berry-soft: #474d75;
-    --berry-deep: #1c2036;
-    /* espresso: dark-stained oak. The ink on cream and paper and the stain on every wooden surface; text on
-       anything blue keeps berry */
+    /* style 4: Tahoma + JetBrains Mono on navy. The page is a navy knit (the "berry" of the old palette grown
+       into the whole background), lettered in warm cream; the accent is the apricot of the Tahoma title on the
+       reference tile, and the terracotta of the mug beside it */
+    --navy: #1a2440;
+    --navy-deep: #121a31;
+    --navy-raised: #222f52;
+    --apricot: #ef9f68;
+    --terracotta: #c9694f;
+
+    /* cream: the warm light - text on navy and dark wood, and the lighter keys and papers */
+    --cream: #f4ebdd;
+    --cream-deep: #e8d9c2;
+    --paper: #faf3e8;
+    /* the light accent (named sky in the old palette): on navy it warms into peach and apricot - highlights,
+       hand-drawn strokes, sticky notes and chips. Anything lettered on it uses berry */
+    --sky: #f3c19a;
+    --sky-soft: #f8dfc9;
+    --sky-deep: var(--apricot);
+    /* the site's primary button colour: an apricot key, lettered in berry */
+    --surface-deep: #ec9459;
+    /* berry is the navy itself: the ink on every peach or apricot surface, never on the navy page */
+    --berry: #1a2440;
+    --berry-soft: #3b4772;
+    --berry-deep: #0f1529;
+    /* espresso: dark-stained oak. The ink on cream and paper (cards, notes, the clipboard) and the stain on every
+       wooden surface */
     --espresso: #1c0f08;
     --espresso-soft: #685346;
-    --ink: var(--espresso);
-    --ink-soft: var(--espresso-soft);
-    --line: rgba(28, 15, 8, 0.12);
+    /* the page's own ink: cream on navy. Paper surfaces (cards, notes, the clipboard)
+       switch --ink back to espresso */
+    --ink: var(--cream);
+    --ink-soft: #b9bccb;
+    --line: rgba(244, 235, 221, 0.14);
+    /* titles: Tahoma bold in apricot, as on the reference tile */
+    --title-ink: var(--apricot);
+    --title-weight: 700;
 
+    /* Tahoma is a system font (Windows, macOS); everywhere else (Android, iOS, Linux) PT Sans - a free humanist
+       sans of the same open, sturdy build - stands in for it */
+    --font-tahoma: Tahoma, var(--font-pt), "Verdana", ui-sans-serif, sans-serif;
+    --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", Menlo, monospace;
     --font-brand: var(--font-tan), Georgia, serif;
     --font-hand: var(--font-kinga), var(--font-hand-fallback), "Segoe Script", cursive;
-    --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    --font-wide: var(--font-garet), var(--font-sans);
-    --font-title: var(--font-cal), var(--font-wide);
-    /* Kinga's letters are small for their em box and float above the baseline: inside a Cal Sans title they are
-       scaled up to Cal's x-height, packed tighter and dropped back onto the line */
-    --hand-in-title: 1.38em;
+    --font-sans: var(--font-tahoma);
+    --font-wide: var(--font-tahoma);
+    --font-title: var(--font-tahoma);
+    /* Kinga's letters are small for their em box and float above the baseline: inside a Tahoma title they are
+       scaled up to its x-height, packed tighter and dropped back onto the line */
+    --hand-in-title: 1.32em;
 
     --container: 1200px;
     --gutter: clamp(18px, 4.5vw, 44px);
@@ -42,9 +64,9 @@
 
     --shadow-card:
         0 1px 0 rgba(255, 255, 255, 0.75) inset,
-        0 34px 60px -42px rgba(41, 46, 76, 0.5),
-        0 10px 24px -18px rgba(41, 46, 76, 0.22);
-    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.18 0 0 0 0 0.3 0 0 0 0.075 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        0 34px 60px -38px rgba(4, 7, 18, 0.85),
+        0 10px 24px -16px rgba(4, 7, 18, 0.5);
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.96 0 0 0 0 0.92 0 0 0 0 0.86 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     /* espresso-stained oak, fine and straight-grained: seamless tiles drawn at 2x, with the grain running
        down (--oak-v, 512 × 1024) or across (--oak-h, 1024 × 512); size them with --oak-v-size / --oak-h-size */
     --oak-v: url("./textures/oak-v.webp");
@@ -69,7 +91,11 @@ html {
 
 body {
     min-height: 100vh;
-    background: var(--cream) var(--grain);
+    background:
+        var(--grain),
+        /* a faint knit: soft vertical ribs, like the navy sweater on the reference tile */
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.012) 0 3px, rgba(0, 0, 0, 0.03) 3px 6px),
+        var(--navy);
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: 17px;
@@ -115,7 +141,7 @@ ol {
 }
 
 :focus-visible {
-    outline: 2.5px solid var(--berry);
+    outline: 2.5px solid var(--apricot);
     outline-offset: 3px;
     border-radius: 6px;
 }
@@ -142,7 +168,8 @@ ol {
 
 .h2 {
     font-family: var(--font-title);
-    font-weight: 400;
+    font-weight: var(--title-weight);
+    color: var(--title-ink);
     font-size: clamp(1.9rem, 3.6vw, 2.85rem);
     line-height: 1.1;
     letter-spacing: -0.005em;
@@ -165,8 +192,8 @@ ol {
 /* ---------- buttons ---------- */
 
 .btn {
-    --btn-bg: var(--berry);
-    --btn-fg: var(--cream);
+    --btn-bg: var(--surface-deep);
+    --btn-fg: var(--berry-deep);
     --btn-depth: 4px;
     position: relative;
     display: inline-flex;
@@ -179,9 +206,9 @@ ol {
     background: var(--btn-bg);
     color: var(--btn-fg);
     font-family: var(--font-sans);
-    font-weight: 600;
+    font-weight: 700;
     font-size: 1rem;
-    letter-spacing: -0.005em;
+    letter-spacing: 0;
     white-space: nowrap;
     transition:
         transform 0.45s var(--ease-spring),
@@ -213,14 +240,15 @@ ol {
    than it (--surface on an ancestor, cream by default) */
 .btn-deep {
     --btn-face: var(--surface-deep);
-    --btn-wall: oklch(from var(--btn-face) calc(l - 0.12) c h);
-    --btn-fg: #fff;
+    --btn-wall: oklch(from var(--btn-face) calc(l - 0.16) calc(c * 1.1) h);
+    /* an apricot key, lettered in berry */
+    --btn-fg: var(--berry-deep);
 }
 
 .btn-bright {
-    --btn-face: oklch(from var(--surface, var(--cream)) min(l + 0.08, 0.99) calc(c * 0.6) h);
-    --btn-wall: oklch(from var(--surface, var(--cream)) calc(l - 0.06) c h);
-    /* lettered in the ink of wherever it sits: espresso on cream and paper, berry on blue */
+    --btn-face: oklch(from var(--surface, var(--navy)) min(l + 0.08, 0.99) calc(c * 0.6) h);
+    --btn-wall: oklch(from var(--surface, var(--navy)) calc(l - 0.06) c h);
+    /* lettered in the ink of wherever it sits: espresso on cream and paper, cream on navy, berry on peach */
     --btn-fg: var(--ink);
 }
 
@@ -232,12 +260,13 @@ ol {
         oklch(from var(--btn-face) calc(l - 0.015) c h)
     );
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.55),
-        inset 0 -2px 3px rgba(41, 46, 76, 0.06),
+        inset 0 1px 0 oklch(from var(--btn-face) calc(l + 0.18) c h / 0.7),
+        inset 0 -2px 3px rgba(4, 7, 18, 0.08),
         0 var(--btn-depth) 0 var(--btn-wall),
-        0 calc(var(--btn-depth) + 1px) 2px rgba(28, 32, 54, 0.14),
-        0 16px 24px -10px rgba(28, 32, 54, 0.3);
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+        0 calc(var(--btn-depth) + 1px) 2px rgba(4, 7, 18, 0.25),
+        0 16px 24px -10px rgba(4, 7, 18, 0.45);
+    /* the lettering is pressed in: a lip of the key's own lighter tone below it */
+    text-shadow: 0 1px 0 oklch(from var(--btn-face) calc(l + 0.1) c h / 0.6);
     transition:
         transform 0.2s var(--ease-out),
         box-shadow 0.2s var(--ease-out);
@@ -245,27 +274,18 @@ ol {
 
 .btn-deep svg,
 .btn-bright svg {
-    filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.4));
-}
-
-/* light lettering on the deep key sits pressed into it, lit from above */
-.btn-deep {
-    text-shadow: 0 -1px 0 rgba(28, 32, 54, 0.35);
-}
-
-.btn-deep svg {
-    filter: drop-shadow(0 -1px 0 rgba(28, 32, 54, 0.35));
+    filter: drop-shadow(0 1px 0 oklch(from var(--btn-face) calc(l + 0.1) c h / 0.6));
 }
 
 .btn-deep:hover,
 .btn-bright:hover {
     transform: translateY(-1px);
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.6),
-        inset 0 -2px 3px rgba(41, 46, 76, 0.06),
+        inset 0 1px 0 oklch(from var(--btn-face) calc(l + 0.2) c h / 0.75),
+        inset 0 -2px 3px rgba(4, 7, 18, 0.08),
         0 calc(var(--btn-depth) + 1px) 0 var(--btn-wall),
-        0 calc(var(--btn-depth) + 2px) 2px rgba(28, 32, 54, 0.14),
-        0 20px 28px -10px rgba(28, 32, 54, 0.32);
+        0 calc(var(--btn-depth) + 2px) 2px rgba(4, 7, 18, 0.25),
+        0 20px 28px -10px rgba(4, 7, 18, 0.5);
 }
 
 /* pressed: the key sinks onto its wall */
@@ -274,11 +294,11 @@ ol {
     transform: translateY(calc(var(--btn-depth) - 1px));
     transition-duration: 0.06s;
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.35),
-        inset 0 2px 4px rgba(41, 46, 76, 0.12),
+        inset 0 1px 0 oklch(from var(--btn-face) calc(l + 0.12) c h / 0.5),
+        inset 0 2px 4px rgba(4, 7, 18, 0.16),
         0 1px 0 var(--btn-wall),
-        0 2px 1px rgba(28, 32, 54, 0.16),
-        0 6px 10px -6px rgba(28, 32, 54, 0.3);
+        0 2px 1px rgba(4, 7, 18, 0.25),
+        0 6px 10px -6px rgba(4, 7, 18, 0.45);
 }
 
 .btn-small {
@@ -355,8 +375,10 @@ ol {
     }
 }
 
-/* marker highlight behind words */
+/* marker highlight behind words: a full peach swipe, lettered in berry (berry never sits on the navy itself) */
 .marker {
+    --marker-h: 1.05em;
+    color: var(--berry);
     background-image: linear-gradient(
         100deg,
         transparent 0.4em,
@@ -365,8 +387,8 @@ ol {
         transparent calc(100% - 0.35em)
     );
     background-repeat: no-repeat;
-    background-size: 100% 0.62em;
-    background-position: 0 88%;
+    background-size: 100% var(--marker-h);
+    background-position: 0 60%;
     padding-inline: 0.12em;
     margin-inline: -0.12em;
     box-decoration-break: clone;
@@ -375,13 +397,18 @@ ol {
 
 .js [data-reveal] .marker,
 .js .marker[data-reveal] {
-    background-size: 0% 0.62em;
-    transition: background-size 1.1s var(--ease-in-out) 0.35s;
+    background-size: 0% var(--marker-h);
+    /* the letters stay cream until the swipe has passed under them */
+    color: var(--ink);
+    transition:
+        background-size 1.1s var(--ease-in-out) 0.35s,
+        color 0.35s ease 0.95s;
 }
 
 .js [data-inview] .marker,
 .js .marker[data-inview] {
-    background-size: 100% 0.62em;
+    background-size: 100% var(--marker-h);
+    color: var(--berry);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -395,8 +422,12 @@ ol {
         opacity: 1 !important;
         transform: none !important;
         stroke-dashoffset: 0 !important;
-        background-size: 100% 0.62em !important;
+        background-size: 100% var(--marker-h) !important;
         transition: none !important;
         animation: none !important;
+    }
+
+    .js .marker {
+        color: var(--berry) !important;
     }
 }

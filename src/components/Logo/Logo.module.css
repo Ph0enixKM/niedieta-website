@@ -3,7 +3,7 @@
     display: inline-flex;
     align-items: flex-end;
     gap: 0.14em;
-    color: var(--espresso);
+    color: var(--cream);
     font-size: var(--size);
     line-height: 1;
 }
@@ -25,7 +25,8 @@
     transform: rotate(10deg);
     transform-origin: 50% 80%;
     transition: transform 0.7s var(--ease-spring);
-    filter: drop-shadow(0 4px 5px rgba(28, 32, 54, 0.22));
+    /* the blueberry would sink into the navy: a thin cream halo lifts it off */
+    filter: drop-shadow(0 0 1px rgba(244, 235, 221, 0.55)) drop-shadow(0 4px 6px rgba(4, 7, 18, 0.5));
 }
 
 a:hover > .logo .berry,

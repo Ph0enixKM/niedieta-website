@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { JetBrains_Mono, PT_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import RevealObserver from "@/components/Reveal/RevealObserver";
 import "./globals.css";
@@ -9,26 +10,21 @@ const tan = localFont({
     display: "swap",
 });
 
-const garet = localFont({
-    src: [
-        { path: "./fonts/garet-book.woff2", weight: "400", style: "normal" },
-        { path: "./fonts/garet-heavy.woff2", weight: "800", style: "normal" },
-    ],
-    variable: "--font-garet",
+// Tahoma is a system font, missing on Android, iOS and Linux: PT Sans (OFL) is the free humanist stand-in
+// (see --font-tahoma in globals.css)
+const ptSans = PT_Sans({
+    weight: ["400", "700"],
+    style: ["normal", "italic"],
+    subsets: ["latin", "latin-ext"],
+    variable: "--font-pt",
     display: "swap",
 });
 
-// Cal Sans (OFL, github.com/calcom/font), subset to Latin + Latin Extended-A for Polish: every title on the site
-const cal = localFont({
-    src: "./fonts/cal-sans.woff2",
-    variable: "--font-cal",
-    display: "swap",
-});
-
-const geist = localFont({
-    src: "./fonts/geist-variable.woff2",
-    variable: "--font-geist",
-    weight: "100 900",
+// JetBrains Mono (OFL): labels, prices, small notes and subtitles
+const jetbrains = JetBrains_Mono({
+    style: ["normal", "italic"],
+    subsets: ["latin", "latin-ext"],
+    variable: "--font-jetbrains",
     display: "swap",
 });
 
@@ -72,11 +68,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-    themeColor: "#f5f0e4",
+    themeColor: "#1a2440",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-    const fonts = [tan, garet, cal, geist, kinga, handFallback].map((font) => font.variable).join(" ");
+    const fonts = [tan, ptSans, jetbrains, kinga, handFallback].map((font) => font.variable).join(" ");
 
     return (
         <html lang="pl" className={fonts} data-scroll-behavior="smooth" suppressHydrationWarning>

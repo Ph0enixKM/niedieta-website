@@ -29,7 +29,7 @@
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
-    box-shadow: 0 18px 34px -22px rgba(28, 32, 54, 0.7);
+    box-shadow: 0 18px 34px -18px rgba(4, 7, 18, 0.9);
 }
 
 .avatarRing {
@@ -85,10 +85,9 @@
     text-wrap: pretty;
 }
 
-/* written over the blue highlight, so it stays berry */
+/* written over the peach highlight, so it turns berry (set in globals.css) */
 .small :global(.marker) {
-    color: var(--berry);
-    font-weight: 500;
+    font-weight: 700;
 }
 
 

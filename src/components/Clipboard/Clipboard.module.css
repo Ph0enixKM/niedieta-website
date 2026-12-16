@@ -28,9 +28,9 @@
         0 2.5px 0 #160b05,
         0 4px 0 #0d0603,
         /* contact and ambient shadow */
-        0 6px 5px -2px rgba(28, 15, 8, 0.34),
-        0 26px 40px -16px rgba(28, 15, 8, 0.34),
-        0 54px 80px -42px rgba(28, 15, 8, 0.32);
+        0 6px 5px -2px rgba(4, 7, 18, 0.5),
+        0 26px 40px -16px rgba(4, 7, 18, 0.55),
+        0 54px 80px -42px rgba(4, 7, 18, 0.6);
     rotate: var(--clipboard-tilt, -1.4deg);
 }
 
@@ -60,6 +60,10 @@
 
 .sheet {
     --margin: clamp(16px, 3vw, 38px);
+    /* paper: espresso ink */
+    --ink: var(--espresso);
+    --ink-soft: var(--espresso-soft);
+    color: var(--ink);
     position: relative;
     /* clear the clip's jaw, which bites calc(var(--clip-unit) * 39) into the sheet */
     padding: calc(var(--clip-unit) * 39 + 24px) clamp(22px, 4vw, 44px) clamp(26px, 3.4vw, 36px)

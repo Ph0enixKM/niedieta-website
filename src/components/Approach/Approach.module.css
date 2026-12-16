@@ -71,7 +71,7 @@
 .gainsTitle {
     margin-bottom: 10px;
     font-family: var(--font-title);
-    font-weight: 400;
+    font-weight: var(--title-weight);
     font-size: clamp(1.35rem, 2.2vw, 1.7rem);
     line-height: 1.15;
     letter-spacing: -0.005em;

@@ -10,9 +10,12 @@
     max-width: calc(100vw - 24px);
     padding: 6px 6px 6px 8px;
     border-radius: 999px;
-    background: var(--berry);
-    color: var(--cream);
-    box-shadow: 0 24px 40px -20px rgba(28, 32, 54, 0.8);
+    /* an apricot pill on the navy, lettered in berry */
+    background: var(--surface-deep);
+    color: var(--berry-deep);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 236, 214, 0.55),
+        0 24px 40px -18px rgba(4, 7, 18, 0.9);
     transform: translateX(-50%);
     animation: promo-in 0.8s var(--ease-spring) both 1.2s;
 }
@@ -26,19 +29,19 @@
 }
 
 .link b {
-    color: var(--sky);
+    font-weight: 700;
 }
 
 .tag {
     flex-shrink: 0;
     padding: 6px 12px;
     border-radius: 999px;
-    background: var(--sky);
-    color: var(--berry);
-    font-family: var(--font-wide);
-    font-weight: 800;
-    font-size: 0.68rem;
-    letter-spacing: 0.12em;
+    background: var(--berry);
+    color: var(--sky);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
 }
 
@@ -60,8 +63,8 @@
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    color: var(--cream);
-    background: rgba(246, 240, 227, 0.1);
+    color: var(--berry-deep);
+    background: rgba(15, 21, 41, 0.12);
 }
 
 .close svg {

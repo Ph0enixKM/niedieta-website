@@ -24,7 +24,7 @@
 }
 
 .header :global(.h2) {
-    max-width: 14ch;
+    max-width: 16ch;
 }
 
 /* ---------- the board: three notes a row, the last row centred ---------- */
@@ -81,7 +81,7 @@
     /* everything bends at the lower edge of the glued strip */
     transform-origin: 50% 13%;
     transform: translate(var(--x), var(--y)) rotate(var(--tilt)) rotate(var(--swing)) rotateX(calc(var(--rest-lift) + var(--lift) + var(--peek)));
-    filter: drop-shadow(0 calc(3px + var(--bend) * 16px) calc(4px + var(--bend) * 14px) rgba(28, 32, 54, calc(0.2 + var(--bend) * 0.1)));
+    filter: drop-shadow(0 calc(3px + var(--bend) * 16px) calc(4px + var(--bend) * 14px) rgba(4, 7, 18, calc(0.4 + var(--bend) * 0.15)));
     transition:
         --peek 0.45s var(--ease-spring),
         --hl 0.45s var(--ease-spring);
@@ -100,7 +100,7 @@
     --tone: var(--sky-soft);
 }
 
-/* the warm papers are written and shaded in espresso; the blue ones keep berry */
+/* the warm papers are written and shaded in espresso; the peach ones in berry */
 .paper {
     --tone: #fffaf0;
     --ink: var(--espresso);

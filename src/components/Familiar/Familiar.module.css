@@ -94,6 +94,7 @@
     gap: 22px;
     padding: 34px 28px 32px;
     border-radius: 26px;
+    --ink: var(--espresso);
     color: var(--ink);
     background: var(--paper);
     box-shadow:

@@ -18,7 +18,7 @@
     letter-spacing: -0.055em;
     vertical-align: -0.1em;
     white-space: nowrap;
-    /* written over the blue highlight, so it stays berry */
+    /* written over the peach highlight, so it is berry */
     color: var(--berry);
 }
 
@@ -28,8 +28,8 @@
     z-index: -1;
     left: -0.12em;
     right: -0.12em;
-    top: 38%;
-    height: 0.5em;
+    top: 12%;
+    height: 0.86em;
     border-radius: 0.2em;
     background: color-mix(in srgb, var(--sky) 90%, transparent);
     transform: rotate(-1.5deg);
@@ -37,7 +37,11 @@
 
 .sub {
     margin-top: 16px;
-    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-style: italic;
+    font-size: 0.98rem;
+    letter-spacing: -0.01em;
+    color: var(--sky);
 }
 
 .cards {
@@ -70,6 +74,7 @@
     margin-bottom: 14px;
     padding: 4px 12px;
     border-radius: 999px;
+    font-family: var(--font-mono);
     font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -80,6 +85,11 @@
 
 .card {
     --surface: var(--paper);
+    /* paper: espresso ink */
+    --ink: var(--espresso);
+    --ink-soft: var(--espresso-soft);
+    --line: rgba(28, 15, 8, 0.12);
+    color: var(--ink);
     position: relative;
     display: flex;
     flex-direction: column;
@@ -99,23 +109,32 @@
 }
 
 .featured {
-    /* a light key reads best on the dark card, lettered in the card's own berry */
-    --surface: var(--cream);
-    --ink: var(--berry);
+    /* the reference tile itself: navy knit, an apricot Tahoma title. Its key is apricot, lettered in berry */
+    --surface: var(--surface-deep);
+    --ink: var(--berry-deep);
+    --line: rgba(244, 235, 221, 0.16);
     margin-block: -20px;
     padding-block: 54px 50px;
     color: var(--cream);
     background:
-        radial-gradient(120% 60% at 85% 0%, rgba(191, 207, 217, 0.22), transparent 60%),
-        radial-gradient(90% 50% at 0% 100%, rgba(191, 207, 217, 0.12), transparent 60%),
-        var(--berry);
-    border-color: transparent;
-    box-shadow: 0 50px 80px -46px rgba(28, 32, 54, 0.9);
+        radial-gradient(120% 60% at 85% 0%, rgba(239, 159, 104, 0.16), transparent 60%),
+        radial-gradient(90% 50% at 0% 100%, rgba(243, 193, 154, 0.08), transparent 60%),
+        /* knit ribs */
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 4px, rgba(0, 0, 0, 0.06) 4px 8px),
+        var(--navy-raised);
+    border: 1.5px solid color-mix(in srgb, var(--apricot) 70%, transparent);
+    box-shadow:
+        0 0 0 6px rgba(239, 159, 104, 0.08),
+        0 50px 80px -40px rgba(4, 7, 18, 0.95);
+}
+
+.featured .name {
+    color: var(--apricot);
 }
 
 .name {
     font-family: var(--font-title);
-    font-weight: 400;
+    font-weight: var(--title-weight);
     font-size: clamp(1.55rem, 2vw, 1.95rem);
     line-height: 1.12;
     letter-spacing: -0.005em;
@@ -126,7 +145,7 @@
     margin-top: 12px;
     font-size: 0.97rem;
     line-height: 1.5;
-    opacity: 0.8;
+    opacity: 0.84;
     text-wrap: pretty;
 }
 
@@ -177,9 +196,10 @@
     left: 50%;
     padding: 2px 8px;
     border-radius: 999px;
+    font-family: var(--font-mono);
     font-size: 0.62rem;
     font-weight: 700;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.02em;
     text-transform: uppercase;
     white-space: nowrap;
     color: var(--berry);
@@ -199,7 +219,7 @@
     left: 0.6em;
     white-space: nowrap;
     padding: 4px 9px 4px 18px;
-    font-family: var(--font-sans);
+    font-family: var(--font-mono);
     border-radius: 0 7px 7px 0;
     font-size: 0.74rem;
     font-weight: 700;
@@ -230,7 +250,7 @@
 .featured .saving {
     --tag: var(--sky);
     --tag-ink: var(--berry);
-    --tag-hole: var(--berry);
+    --tag-hole: var(--navy-raised);
 }
 
 .price {
@@ -267,12 +287,12 @@
     padding: 3px;
     border-radius: 50%;
     color: var(--berry);
-    background: var(--sky-soft);
+    background: var(--sky);
     stroke-width: 2.4;
 }
 
 .featured .features svg {
-    background: var(--sky);
+    background: var(--apricot);
 }
 
 .trial {
@@ -357,7 +377,8 @@
 
 .shelfTitle {
     font-family: var(--font-title);
-    font-weight: 400;
+    font-weight: var(--title-weight);
+    color: var(--apricot);
     font-size: clamp(1.8rem, 2.6vw, 2.3rem);
     line-height: 1.05;
     letter-spacing: -0.005em;
@@ -365,7 +386,9 @@
 
 .shelfIntro p {
     margin-top: 10px;
-    font-size: 0.96rem;
+    font-family: var(--font-mono);
+    font-style: italic;
+    font-size: 0.9rem;
     color: color-mix(in srgb, var(--cream) 74%, transparent);
 }
 
@@ -377,6 +400,8 @@
 
 .book {
     --surface: var(--paper);
+    --ink: var(--espresso);
+    --ink-soft: var(--espresso-soft);
     display: grid;
     grid-template-columns: 100px minmax(0, 1fr);
     align-items: center;
@@ -394,7 +419,7 @@
     display: block;
     overflow: hidden;
     border-radius: 10px;
-    box-shadow: 0 16px 30px -18px rgba(28, 32, 54, 0.6);
+    box-shadow: 0 16px 30px -18px rgba(28, 15, 8, 0.6);
     transform: rotate(-3deg);
     transition: transform 0.5s var(--ease-spring);
 }
@@ -411,7 +436,7 @@
 
 .bookBody h4 {
     font-family: var(--font-title);
-    font-weight: 400;
+    font-weight: var(--title-weight);
     font-size: 1.3rem;
     line-height: 1.15;
     letter-spacing: -0.005em;
