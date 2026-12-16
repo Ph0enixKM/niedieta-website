@@ -402,16 +402,17 @@ ol {
     color: var(--berry);
     background-image: linear-gradient(
         100deg,
-        transparent 0.4em,
-        color-mix(in srgb, var(--sky) 85%, transparent) 0.6em,
-        color-mix(in srgb, var(--sky) 90%, transparent) calc(100% - 0.6em),
-        transparent calc(100% - 0.35em)
+        transparent 0.02em,
+        color-mix(in srgb, var(--sky) 85%, transparent) 0.14em,
+        color-mix(in srgb, var(--sky) 90%, transparent) calc(100% - 0.14em),
+        transparent calc(100% - 0.02em)
     );
     background-repeat: no-repeat;
     background-size: 100% var(--marker-h);
     background-position: 0 62%;
-    padding-inline: 0.12em;
-    margin-inline: -0.12em;
+    border-radius: 0.2em;
+    padding-inline: 0.22em;
+    margin-inline: -0.1em;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
 }
