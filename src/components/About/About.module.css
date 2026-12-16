@@ -29,7 +29,7 @@
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
-    box-shadow: 0 18px 34px -22px rgba(28, 32, 54, 0.7);
+    box-shadow: 0 18px 34px -22px rgba(30, 8, 3, 0.7);
 }
 
 .avatarRing {
@@ -45,9 +45,9 @@
 .hello {
     font-family: var(--font-hand);
     font-weight: 400;
-    font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+    font-size: clamp(2.5rem, 4.2vw, 3.6rem);
     line-height: 1.25;
-    color: var(--ink);
+    color: var(--hand-ink);
     transform: rotate(-3deg);
     transform-origin: left center;
 }
@@ -59,7 +59,7 @@
     top: 40%;
     width: clamp(70px, 8vw, 110px);
     height: auto;
-    color: var(--sky-deep);
+    color: var(--sky);
     overflow: visible;
     transform: rotate(-64deg);
 }
@@ -112,7 +112,7 @@
 /* her qualifications: underlined like a note in the margin, and a link to the diploma once one is set */
 .credential {
     text-decoration: underline;
-    text-decoration-color: var(--sky-deep);
+    text-decoration-color: var(--sky);
     text-decoration-thickness: 0.09em;
     text-underline-offset: 0.2em;
 }

@@ -8,7 +8,7 @@
     font-family: var(--font-wide);
     font-size: clamp(1.75rem, 3.5vw, 2.95rem);
     line-height: 1.22;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.015em;
     text-wrap: balance;
 }
 
@@ -42,6 +42,8 @@
 .struck {
     position: relative;
     white-space: nowrap;
+    /* crossed out and faded back, so the ice-blue stroke reads over the ice-blue title */
+    color: color-mix(in srgb, var(--title-ink) 55%, transparent);
 }
 
 .strike {
@@ -50,7 +52,7 @@
     top: 36%;
     width: 116%;
     height: 0.42em;
-    color: var(--sky-deep);
+    color: var(--sky);
     overflow: visible;
     pointer-events: none;
 }
@@ -71,7 +73,9 @@
 .gainsTitle {
     margin-bottom: 10px;
     font-family: var(--font-title);
-    font-weight: 400;
+    font-weight: var(--title-weight);
+    font-style: italic;
+    color: var(--title-ink);
     font-size: clamp(1.35rem, 2.2vw, 1.7rem);
     line-height: 1.15;
     letter-spacing: -0.005em;

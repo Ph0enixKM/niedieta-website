@@ -59,6 +59,18 @@
 }
 
 .sheet {
+    /* cream and paper surface: the light scheme (espresso ink, rust titles and keys) */
+    --ink: var(--espresso);
+    --ink-soft: var(--espresso-soft);
+    --line: rgba(43, 19, 11, 0.12);
+    --title-ink: var(--rust);
+    --hand-ink: var(--rust-soft);
+    --primary-face: var(--rust);
+    --primary-ink: var(--linen);
+    --primary-emboss: 0 -1px 0 rgba(43, 12, 5, 0.4);
+    --bright-emboss: 0 1px 0 rgba(255, 255, 255, 0.45);
+    --focus: var(--rust);
+    color: var(--ink);
     --margin: clamp(16px, 3vw, 38px);
     position: relative;
     /* clear the clip's jaw, which bites calc(var(--clip-unit) * 39) into the sheet */

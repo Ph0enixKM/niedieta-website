@@ -13,6 +13,9 @@
 
 .amount {
     font-family: var(--font-title);
+    font-weight: var(--title-weight);
+    font-style: italic;
+    color: var(--title-ink);
     font-size: clamp(2.2rem, 3vw, 2.7rem);
     line-height: 1;
     letter-spacing: -0.005em;
@@ -31,6 +34,9 @@
 
 .old {
     font-family: var(--font-title);
+    font-weight: var(--title-weight);
+    font-style: italic;
+    color: var(--title-ink);
     font-size: 1.3rem;
     opacity: 0.55;
     text-decoration-thickness: 2px;

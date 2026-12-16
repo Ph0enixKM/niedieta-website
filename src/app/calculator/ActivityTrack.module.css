@@ -77,7 +77,7 @@
     border: 0;
     border-radius: 50%;
     background: url("/brand/berry-96.webp") center / contain no-repeat;
-    filter: drop-shadow(0 6px 6px rgba(28, 32, 54, 0.3));
+    filter: drop-shadow(0 6px 6px rgba(30, 8, 3, 0.3));
     transform: rotate(calc(var(--p) * 1turn)) scale(var(--grab));
     transition: transform 0.45s var(--ease-spring);
     appearance: none;
@@ -90,7 +90,7 @@
     border: 0;
     border-radius: 50%;
     background: url("/brand/berry-96.webp") center / contain no-repeat;
-    filter: drop-shadow(0 6px 6px rgba(28, 32, 54, 0.3));
+    filter: drop-shadow(0 6px 6px rgba(30, 8, 3, 0.3));
     transform: rotate(calc(var(--p) * 1turn)) scale(var(--grab));
     transition: transform 0.45s var(--ease-spring);
 }

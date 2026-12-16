@@ -1,6 +1,15 @@
-/* a blue surface, so it keeps berry ink */
+/* an ice-blue surface, so it is lettered in oxblood, with rust script and rust keys */
 .footer {
     --ink: var(--berry);
+    --ink-soft: var(--berry-soft);
+    --line: rgba(74, 26, 16, 0.16);
+    --title-ink: var(--berry);
+    --hand-ink: var(--rust);
+    --primary-face: var(--rust);
+    --primary-ink: var(--linen);
+    --primary-emboss: 0 -1px 0 rgba(43, 12, 5, 0.4);
+    --bright-emboss: 0 1px 0 rgba(255, 255, 255, 0.45);
+    --focus: var(--berry);
     position: relative;
     color: var(--ink);
 }
@@ -27,7 +36,9 @@
 
 .ctaTitle {
     font-family: var(--font-title);
-    font-weight: 400;
+    font-weight: var(--title-weight);
+    font-style: italic;
+    color: var(--title-ink);
     font-size: clamp(2.1rem, 4.2vw, 3.4rem);
     line-height: 1.1;
     letter-spacing: -0.005em;
@@ -39,9 +50,10 @@
     font-weight: 400;
     font-size: var(--hand-in-title);
     line-height: 0.75;
-    letter-spacing: -0.055em;
-    vertical-align: -0.1em;
+    letter-spacing: 0;
+    vertical-align: -0.12em;
     white-space: nowrap;
+    color: var(--hand-ink);
 }
 
 .ctaText {
@@ -72,7 +84,7 @@
     grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.3fr);
     gap: 36px;
     padding: 44px 0 40px;
-    border-top: 1.5px dashed rgba(41, 46, 76, 0.25);
+    border-top: 1.5px dashed rgba(74, 26, 16, 0.25);
 }
 
 .brand p {
@@ -159,7 +171,7 @@
     font-weight: 600;
     word-break: break-word;
     text-decoration: underline;
-    text-decoration-color: rgba(41, 46, 76, 0.35);
+    text-decoration-color: rgba(74, 26, 16, 0.35);
     text-decoration-thickness: 2px;
     text-underline-offset: 4px;
 }
@@ -180,7 +192,7 @@
     justify-content: space-between;
     gap: 8px 20px;
     padding: 18px 0 max(28px, env(safe-area-inset-bottom));
-    border-top: 1.5px dashed rgba(41, 46, 76, 0.25);
+    border-top: 1.5px dashed rgba(74, 26, 16, 0.25);
     font-size: 0.84rem;
     opacity: 0.78;
 }

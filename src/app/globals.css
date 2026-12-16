@@ -1,31 +1,49 @@
 :root {
-    --cream: #f5f0e4;
-    --cream-deep: #ebe2ce;
-    --paper: #fcf9f2;
-    --sky: #bfcfd9;
-    --sky-soft: #dae4ea;
-    --sky-deep: #9cb3c3;
-    /* the site's primary button colour */
-    --surface-deep: #627fa2;
-    --berry: #292e4c;
-    --berry-soft: #474d75;
-    --berry-deep: #1c2036;
-    /* espresso: dark-stained oak. The ink on cream and paper and the stain on every wooden surface; text on
-       anything blue keeps berry */
-    --espresso: #1c0f08;
-    --espresso-soft: #685346;
+    /* Style 2 - "Italic" + Alex Brush on rust-brown: the page is a warm rust-brown, lettered in linen with
+       pale ice-blue titles (the reel card's pairing); cards and paper stay warm cream, written in espresso */
+    --rust: #6a2a1a;
+    --rust-deep: #4a1b10;
+    --rust-soft: #87391f;
+    /* sunlight falling across the rust, like the light on the reel card */
+    --ember: #c4703f;
+    --linen: #f7ece0;
+    --linen-soft: #dfc4b2;
+    --cream: #f4e9dc;
+    --cream-deep: #e9d7c3;
+    --paper: #fbf5ec;
+    /* ice blue: the card's lettering; on rust it is the title colour, elsewhere highlights, keys and the footer */
+    --sky: #c9dcec;
+    --sky-soft: #e1ebf3;
+    --sky-deep: #93b3cf;
+    /* oxblood takes the place of berry: the ink on anything ice blue and the deepest surfaces */
+    --berry: #4a1a10;
+    --berry-soft: #7a3826;
+    --berry-deep: #33110a;
+    /* espresso: dark-stained oak. The ink on cream and paper and the stain on every wooden surface */
+    --espresso: #2b130b;
+    --espresso-soft: #6f5043;
+
+    /* the light scheme: cream and paper surfaces (cards, notes, sheets). Rust surfaces swap these on <body> */
     --ink: var(--espresso);
     --ink-soft: var(--espresso-soft);
-    --line: rgba(28, 15, 8, 0.12);
+    --line: rgba(43, 19, 11, 0.12);
+    --title-ink: var(--rust);
+    --hand-ink: var(--rust-soft);
+    --primary-face: var(--rust);
+    --primary-ink: var(--linen);
+    --primary-emboss: 0 -1px 0 rgba(43, 12, 5, 0.4);
+    --bright-emboss: 0 1px 0 rgba(255, 255, 255, 0.45);
+    --focus: var(--rust);
 
     --font-brand: var(--font-tan), Georgia, serif;
-    --font-hand: var(--font-kinga), var(--font-hand-fallback), "Segoe Script", cursive;
+    --font-hand: var(--font-alex-brush), "Segoe Script", cursive;
     --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    --font-wide: var(--font-garet), var(--font-sans);
-    --font-title: var(--font-cal), var(--font-wide);
-    /* Kinga's letters are small for their em box and float above the baseline: inside a Cal Sans title they are
-       scaled up to Cal's x-height, packed tighter and dropped back onto the line */
-    --hand-in-title: 1.38em;
+    /* upright Lora for the larger reading text, italic Lora (semi-bold, like the card) for every title */
+    --font-wide: var(--font-lora), Georgia, serif;
+    --font-title: var(--font-lora), Georgia, serif;
+    --title-weight: 600;
+    /* Alex Brush is small for its em box: inside a Lora title it is scaled up to sit with the italic */
+    --hand-in-title: 1.32em;
 
     --container: 1200px;
     --gutter: clamp(18px, 4.5vw, 44px);
@@ -42,9 +60,9 @@
 
     --shadow-card:
         0 1px 0 rgba(255, 255, 255, 0.75) inset,
-        0 34px 60px -42px rgba(41, 46, 76, 0.5),
-        0 10px 24px -18px rgba(41, 46, 76, 0.22);
-    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.18 0 0 0 0 0.3 0 0 0 0.075 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        0 34px 60px -38px rgba(30, 8, 3, 0.75),
+        0 10px 24px -16px rgba(30, 8, 3, 0.4);
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.17 0 0 0 0 0.06 0 0 0 0 0.03 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     /* espresso-stained oak, fine and straight-grained: seamless tiles drawn at 2x, with the grain running
        down (--oak-v, 512 × 1024) or across (--oak-h, 1024 × 512); size them with --oak-v-size / --oak-h-size */
     --oak-v: url("./textures/oak-v.webp");
@@ -68,8 +86,26 @@ html {
 }
 
 body {
+    /* the rust scheme: linen ink, ice-blue titles and keys */
+    --surface: var(--rust);
+    --ink: var(--linen);
+    --ink-soft: var(--linen-soft);
+    --line: rgba(247, 236, 224, 0.16);
+    --title-ink: var(--sky);
+    --hand-ink: var(--linen);
+    --primary-face: var(--sky);
+    --primary-ink: var(--berry);
+    --primary-emboss: 0 1px 0 rgba(255, 255, 255, 0.4);
+    --bright-emboss: 0 -1px 0 rgba(30, 8, 3, 0.35);
+    --focus: var(--sky);
     min-height: 100vh;
-    background: var(--cream) var(--grain);
+    background:
+        /* light falling in from the top right, like on the reel card */
+        radial-gradient(900px 640px at 82% 220px, color-mix(in srgb, var(--ember) 42%, transparent), transparent 70%),
+        radial-gradient(700px 520px at 6% 1100px, color-mix(in srgb, var(--ember) 18%, transparent), transparent 70%),
+        var(--grain),
+        linear-gradient(var(--rust), var(--rust-deep) 160%);
+    background-color: var(--rust);
     color: var(--ink);
     font-family: var(--font-sans);
     font-size: 17px;
@@ -115,7 +151,7 @@ ol {
 }
 
 :focus-visible {
-    outline: 2.5px solid var(--berry);
+    outline: 2.5px solid var(--focus);
     outline-offset: 3px;
     border-radius: 6px;
 }
@@ -142,17 +178,21 @@ ol {
 
 .h2 {
     font-family: var(--font-title);
-    font-weight: 400;
-    font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+    font-weight: var(--title-weight);
+    font-style: italic;
+    font-size: clamp(2rem, 3.8vw, 3rem);
     line-height: 1.1;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.01em;
+    color: var(--title-ink);
     text-wrap: balance;
 }
 
 .hand {
     font-family: var(--font-hand);
     font-weight: 400;
-    letter-spacing: -0.02em;
+    font-style: normal;
+    letter-spacing: 0;
+    color: var(--hand-ink);
 }
 
 .lead {
@@ -211,16 +251,18 @@ ol {
 
 /* tactile keys: deep (primary) is darker than the surface it sits on, bright (secondary) a shade lighter
    than it (--surface on an ancestor, cream by default) */
+/* the primary key takes the scheme it sits in: ice blue lettered in oxblood on rust, rust lettered in linen on
+   cream and paper */
 .btn-deep {
-    --btn-face: var(--surface-deep);
-    --btn-wall: oklch(from var(--btn-face) calc(l - 0.12) c h);
-    --btn-fg: #fff;
+    --btn-face: var(--primary-face);
+    --btn-wall: oklch(from var(--btn-face) calc(l - 0.16) calc(c * 1.1) h);
+    --btn-fg: var(--primary-ink);
 }
 
 .btn-bright {
     --btn-face: oklch(from var(--surface, var(--cream)) min(l + 0.08, 0.99) calc(c * 0.6) h);
     --btn-wall: oklch(from var(--surface, var(--cream)) calc(l - 0.06) c h);
-    /* lettered in the ink of wherever it sits: espresso on cream and paper, berry on blue */
+    /* lettered in the ink of wherever it sits: espresso on cream and paper, linen on rust, oxblood on ice */
     --btn-fg: var(--ink);
 }
 
@@ -233,28 +275,27 @@ ol {
     );
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.55),
-        inset 0 -2px 3px rgba(41, 46, 76, 0.06),
+        inset 0 -2px 3px rgba(30, 8, 3, 0.08),
         0 var(--btn-depth) 0 var(--btn-wall),
-        0 calc(var(--btn-depth) + 1px) 2px rgba(28, 32, 54, 0.14),
-        0 16px 24px -10px rgba(28, 32, 54, 0.3);
-    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+        0 calc(var(--btn-depth) + 1px) 2px rgba(30, 8, 3, 0.2),
+        0 16px 24px -10px rgba(30, 8, 3, 0.4);
+    text-shadow: var(--bright-emboss);
     transition:
         transform 0.2s var(--ease-out),
         box-shadow 0.2s var(--ease-out);
 }
 
-.btn-deep svg,
 .btn-bright svg {
-    filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.4));
+    filter: drop-shadow(var(--bright-emboss));
 }
 
-/* light lettering on the deep key sits pressed into it, lit from above */
+/* the lettering sits pressed into the key, lit from above */
 .btn-deep {
-    text-shadow: 0 -1px 0 rgba(28, 32, 54, 0.35);
+    text-shadow: var(--primary-emboss);
 }
 
 .btn-deep svg {
-    filter: drop-shadow(0 -1px 0 rgba(28, 32, 54, 0.35));
+    filter: drop-shadow(var(--primary-emboss));
 }
 
 .btn-deep:hover,
@@ -262,10 +303,10 @@ ol {
     transform: translateY(-1px);
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.6),
-        inset 0 -2px 3px rgba(41, 46, 76, 0.06),
+        inset 0 -2px 3px rgba(30, 8, 3, 0.08),
         0 calc(var(--btn-depth) + 1px) 0 var(--btn-wall),
-        0 calc(var(--btn-depth) + 2px) 2px rgba(28, 32, 54, 0.14),
-        0 20px 28px -10px rgba(28, 32, 54, 0.32);
+        0 calc(var(--btn-depth) + 2px) 2px rgba(30, 8, 3, 0.2),
+        0 20px 28px -10px rgba(30, 8, 3, 0.42);
 }
 
 /* pressed: the key sinks onto its wall */
@@ -275,10 +316,10 @@ ol {
     transition-duration: 0.06s;
     box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.35),
-        inset 0 2px 4px rgba(41, 46, 76, 0.12),
+        inset 0 2px 4px rgba(30, 8, 3, 0.14),
         0 1px 0 var(--btn-wall),
-        0 2px 1px rgba(28, 32, 54, 0.16),
-        0 6px 10px -6px rgba(28, 32, 54, 0.3);
+        0 2px 1px rgba(30, 8, 3, 0.2),
+        0 6px 10px -6px rgba(30, 8, 3, 0.4);
 }
 
 .btn-small {
@@ -355,8 +396,10 @@ ol {
     }
 }
 
-/* marker highlight behind words */
+/* marker highlight behind words: on rust it covers the whole word, which is lettered in oxblood over it */
 .marker {
+    --marker-h: 1.1em;
+    color: var(--berry);
     background-image: linear-gradient(
         100deg,
         transparent 0.4em,
@@ -365,8 +408,8 @@ ol {
         transparent calc(100% - 0.35em)
     );
     background-repeat: no-repeat;
-    background-size: 100% 0.62em;
-    background-position: 0 88%;
+    background-size: 100% var(--marker-h);
+    background-position: 0 62%;
     padding-inline: 0.12em;
     margin-inline: -0.12em;
     box-decoration-break: clone;
@@ -375,13 +418,13 @@ ol {
 
 .js [data-reveal] .marker,
 .js .marker[data-reveal] {
-    background-size: 0% 0.62em;
+    background-size: 0% var(--marker-h);
     transition: background-size 1.1s var(--ease-in-out) 0.35s;
 }
 
 .js [data-inview] .marker,
 .js .marker[data-inview] {
-    background-size: 100% 0.62em;
+    background-size: 100% var(--marker-h);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -395,7 +438,7 @@ ol {
         opacity: 1 !important;
         transform: none !important;
         stroke-dashoffset: 0 !important;
-        background-size: 100% 0.62em !important;
+        background-size: 100% var(--marker-h) !important;
         transition: none !important;
         animation: none !important;
     }

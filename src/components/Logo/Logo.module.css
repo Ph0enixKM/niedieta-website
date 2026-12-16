@@ -3,7 +3,7 @@
     display: inline-flex;
     align-items: flex-end;
     gap: 0.14em;
-    color: var(--espresso);
+    color: var(--ink);
     font-size: var(--size);
     line-height: 1;
 }
@@ -25,7 +25,7 @@
     transform: rotate(10deg);
     transform-origin: 50% 80%;
     transition: transform 0.7s var(--ease-spring);
-    filter: drop-shadow(0 4px 5px rgba(28, 32, 54, 0.22));
+    filter: drop-shadow(0 4px 5px rgba(30, 8, 3, 0.22));
 }
 
 a:hover > .logo .berry,
