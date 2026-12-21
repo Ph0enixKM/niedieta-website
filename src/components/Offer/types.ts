@@ -24,7 +24,6 @@ export type Ebook = { _id: string; cover: ImageValue | null; title: string; text
 export type OfferValues = {
     cooperationName: string;
     variants: CooperationVariant[];
-    appPrice: number;
     ebooks: Ebook[];
 };
 

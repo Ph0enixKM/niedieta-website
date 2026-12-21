@@ -1,4 +1,4 @@
-import { defineMigrations } from "@bizid/cms/migrations";
+import { defineMigrations, removeField } from "@bizid/cms/migrations";
 
 /**
  * Content migrations: how this site's code changes reach what the client
@@ -8,4 +8,10 @@ import { defineMigrations } from "@bizid/cms/migrations";
  *
  *   { id: "2027-01-10-hero-lead", description: "Hero: lead → text", steps: [renameField("hero", "lead", "text")] },
  */
-export default defineMigrations([]);
+export default defineMigrations([
+  {
+    id: "2026-12-21-offer-remove-app",
+    description: "Oferta: usunięta karta NieDieta w Apce (49 zł)",
+    steps: ["appName", "appTagline", "appPrice", "appPeriod", "appFeatures", "trialLabel", "trialLinks", "appCta"].map((field) => removeField("offer", field)),
+  },
+]);

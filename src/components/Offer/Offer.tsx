@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import { defineSection, f, Image, Link, List, RichText, SiteLink, Text, useEditing, useValues } from "@bizid/cms";
-import { CheckIcon } from "../Icons/Icons.tsx";
 import Price from "../Price/Price.tsx";
 import CooperationCard, { CooperationLengthCard } from "./CooperationCard.tsx";
 import type { CooperationVariant, Ebook, OfferValues } from "./types.ts";
@@ -10,15 +9,29 @@ import styles from "./Offer.module.css";
 const NAFFY = "https://www.naffy.io/niedieta";
 
 /**
- * "Wybierz wsparcie": the cooperation lengths side by side (one card with a length switch on phones), the
- * self-serve app, and the e-books laid out on an oak board. Prices drop on the days of a promotion (Price).
+ * Columns of the cards side by side: up to 3 in a row; 4 make two rows of 2, 5 and 6 two rows of 3 (the 5th row
+ * centred in CSS). The client adds and removes the cards (`variants`).
+ */
+const columnsFor = (count: number) => (count === 4 ? 2 : Math.max(1, Math.min(count, 3)));
+
+/**
+ * "Wybierz wsparcie": the cooperation cards side by side (one card with a length switch on phones) and the
+ * e-books laid out on an oak board. Prices drop on the days of a promotion (Price).
  */
 function OfferView() {
-    const { variants, appPrice } = useValues<OfferValues>();
+    const { variants } = useValues<OfferValues>();
     const editing = useEditing();
+    const columns = columnsFor(variants.length);
 
     return (
-        <section className={styles.offer} id="oferta" aria-labelledby="oferta-title" data-editing={editing || undefined} style={{ "--variants": variants.length } as CSSProperties}>
+        <section
+            className={styles.offer}
+            id="oferta"
+            aria-labelledby="oferta-title"
+            data-editing={editing || undefined}
+            data-variants={variants.length}
+            style={{ "--variants": variants.length, "--columns": columns, "--tracks": columns * 2, "--switch": Math.min(variants.length, 3) } as CSSProperties}
+        >
             <div className="container">
                 <header className={styles.header}>
                     <RichText field="title" as="h2" inline id="oferta-title" className={`h2 ${styles.title}`} data-reveal="" style={{ "--d": 80 } as CSSProperties} />
@@ -36,31 +49,6 @@ function OfferView() {
                 <div className={`${styles.cards} ${styles.switch}`}>
                     <div className={styles.reveal} data-reveal="" style={{ "--d": 100 } as CSSProperties}>
                         <CooperationCard />
-                    </div>
-                </div>
-
-                <div className={`${styles.cards} ${styles.solo}`}>
-                    <div className={styles.reveal} data-reveal="" style={{ "--d": 100 } as CSSProperties}>
-                        <article className={styles.card} aria-labelledby="oferta-apka">
-                            <Text field="appName" as="h3" id="oferta-apka" className={styles.name} />
-                            <Text field="appTagline" as="p" className={styles.tagline} />
-                            <Price amount={appPrice} period={<Text field="appPeriod" />} discountable={false} className={styles.price} />
-                            <List field="appFeatures" as="ul" itemAs="li" className={styles.features}>
-                                {() => (
-                                    <>
-                                        <CheckIcon />
-                                        <Text field="text" />
-                                    </>
-                                )}
-                            </List>
-                            <div className={styles.trial}>
-                                <Text field="trialLabel" />
-                                <List field="trialLinks" as="div" className={styles.trialLinks}>
-                                    {() => <Link field="link" />}
-                                </List>
-                            </div>
-                            <Link field="appCta" className={`btn btn-deep btn-block btn-arrow-out ${styles.cta}`} />
-                        </article>
                     </div>
                 </div>
 
@@ -115,7 +103,7 @@ const start = (href: string) => ({ label: "Zaczynam współpracę", href });
 export const OfferSection = defineSection({
     type: "offer",
     label: "Oferta",
-    description: "Współpraca na 1, 3 i 6 miesięcy, NieDieta w Apce i e-booki. Ceny zmienia się w Szczegółach kart.",
+    description: "Karty współpracy (można dodawać i usuwać) i e-booki. Ceny zmienia się w Szczegółach kart.",
     fields: {
         title: f.richText({
             label: "Tytuł",
@@ -133,9 +121,9 @@ export const OfferSection = defineSection({
             default: "Konkretny plan dopasowany do Twojej codzienności i wsparcie w budowaniu zmian, które zostają na dłużej.",
         }),
         variants: f.list({
-            label: "Warianty współpracy",
+            label: "Oferty",
             min: 1,
-            max: 4,
+            max: 6,
             item: {
                 label: f.text({ label: "Napis na przełączniku (telefon)", default: "1 mies." }),
                 name: f.text({ label: "Nazwa", default: "Współpraca" }),
@@ -183,33 +171,6 @@ export const OfferSection = defineSection({
                 },
             ],
         }),
-
-        appName: f.text({ label: "Aplikacja: nazwa", default: "NieDieta w Apce" }),
-        appTagline: f.text({ label: "Aplikacja: opis", multiline: true, default: "Gdy chcesz działać na własną rękę, ale z gotowym planem pod ręką." }),
-        appPrice: f.number({ label: "Aplikacja: cena (zł)", help: "Promocje nie obniżają tej ceny.", min: 0, step: 1, default: 49 }),
-        appPeriod: f.text({ label: "Aplikacja: okres", default: "/ miesiąc" }),
-        appFeatures: f.list({
-            label: "Aplikacja: co zawiera",
-            item: { text: f.text({ label: "Punkt", default: "Nowy punkt" }) },
-            default: features(
-                "Nowy, zbilansowany plan posiłków co 2 tygodnie",
-                "Ponad 1500 przepisów do wymiany posiłków",
-                "Automatyczna lista zakupów",
-                "Plany ok. 1800 kcal i 100 g białka",
-                "Cotygodniowe raporty postępów",
-            ),
-        }),
-        trialLabel: f.text({ label: "Aplikacja: wersje próbne", default: "Wypróbuj 3 dni za darmo:" }),
-        trialLinks: f.list({
-            label: "Aplikacja: linki do wersji próbnych",
-            max: 4,
-            item: { link: f.link({ label: "Link", default: { label: "wersja", href: NAFFY } }) },
-            default: [
-                { link: { label: "wersja klasyczna", href: `${NAFFY}/3-dni-posilkow-z-apki-na-probe-wersja-klasyczna-Blt` } },
-                { link: { label: "wersja wege", href: `${NAFFY}/3-dni-posilkow-z-apki-na-probe-wersja-wege-yQs` } },
-            ],
-        }),
-        appCta: f.link({ label: "Aplikacja: przycisk", default: { label: "Dołączam", href: `${NAFFY}/niedieta-w-apce-l0n` } }),
 
         shelfTitle: f.text({ label: "E-booki: tytuł", default: "E-booki" }),
         shelfText: f.text({ label: "E-booki: opis", default: "Przepisy, które ułatwiają codzienność - do pobrania od razu." }),
