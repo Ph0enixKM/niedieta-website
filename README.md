@@ -37,4 +37,4 @@ npm run preview   # build + Worker w wrangler dev
 
 ## Wdrożenie
 
-Worker `niedieta-cms` (obok starego `niedieta` na Next.js, dopóki domeny nie przejdą). Pierwszy raz `npm run setup` (konto, D1, KV, sekrety, deploy), potem `npm run deploy`. Szczegóły: `cms/README.md`.
+Worker `niedieta-website` na koncie Cloudflare Pkaras.it, z domenami `niedieta.pl` i `www.niedieta.pl` (Custom Domains w `wrangler.jsonc`; www przekierowuje na niedieta.pl). Baza D1 `niedieta-website`, zdjęcia w KV `niedieta-website-media`. Wdrożenie zmian w kodzie: `npm run deploy`. Hasła do panelu to sekrety Workera (`npx wrangler secret put ADMIN_PASSWORD`). Szczegóły: `cms/README.md`.
