@@ -1,11 +1,15 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // A new Worker next to the old one (Next.js + OpenNext, `niedieta`) until niedieta.pl and www.niedieta.pl move to it.
-  "name": "niedieta-cms",
+  // niedieta.pl and www.niedieta.pl are Custom Domains of this Worker (routes below).
+  "name": "niedieta-website",
   "main": "worker.ts",
+  "routes": [
+    { "pattern": "niedieta.pl", "custom_domain": true },
+    { "pattern": "www.niedieta.pl", "custom_domain": true }
+  ],
   "compatibility_date": "2026-11-01",
   // The client's Cloudflare account (`npm run setup` fills it in), so a deploy never lands on another account.
-  "account_id": "00000000000000000000000000000000",
+  "account_id": "297f4e633d1e961a126f2b6628d7a4ce",
   "assets": {
     "directory": "dist/client",
     "binding": "ASSETS",
@@ -32,17 +36,17 @@
     ]
   },
   // Everything the client publishes: pages, settings, drafts, history, rendered pages.
-  // `npm run setup` (or `npx wrangler d1 create niedieta-cms`), then `npx wrangler d1 migrations apply DB --remote`.
+  // `npm run setup` (or `npx wrangler d1 create niedieta-website`), then `npx wrangler d1 migrations apply DB --remote`.
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "niedieta-cms",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_name": "niedieta-website",
+      "database_id": "cea003cf-a8e9-4225-8d58-4a2c6fbef85d",
       "migrations_dir": "migrations"
     }
   ],
-  // Uploaded images (WebP). `npx wrangler kv namespace create niedieta-cms-media`.
-  "kv_namespaces": [{ "binding": "MEDIA", "id": "00000000000000000000000000000000" }],
+  // Uploaded images (WebP). `npx wrangler kv namespace create niedieta-website-media`.
+  "kv_namespaces": [{ "binding": "MEDIA", "id": "55da25b189264dee996659b137e3e6fc" }],
   // Converts uploads to WebP.
   "images": { "binding": "IMAGES" },
   // Section time windows (promotions): the cache is refreshed when needed.
