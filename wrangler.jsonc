@@ -1,35 +1,51 @@
 {
-    "$schema": "node_modules/wrangler/config-schema.json",
-    "name": "niedieta",
-    "main": "worker.mjs",
-    "compatibility_date": "2026-09-01",
-    "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
-    "assets": {
-        "directory": ".open-next/assets",
-        "binding": "ASSETS",
-        // Static assets are otherwise served before the Worker, which would skip the www → apex
-        // redirect in worker.mjs. The Worker still reads those files from this binding.
-        "run_worker_first": true
-    },
-    "services": [
-        {
-            // lets the worker call itself (used by OpenNext for caching and revalidation)
-            "binding": "WORKER_SELF_REFERENCE",
-            "service": "niedieta"
-        }
-    ],
-    // next/image optimisation through Cloudflare Images
-    "images": {
-        "binding": "IMAGES"
-    },
-    "observability": {
-        "enabled": true
-    },
-    // Worker Previews (`wrangler preview`): service bindings aren't supported there, and the self-reference
-    // isn't needed since nothing revalidates
-    "previews": {
-        "images": {
-            "binding": "IMAGES"
-        }
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // A new Worker next to the old one (Next.js + OpenNext, `niedieta`) until niedieta.pl and www.niedieta.pl move to it.
+  "name": "niedieta-cms",
+  "main": "worker.ts",
+  "compatibility_date": "2026-11-01",
+  // The client's Cloudflare account (`npm run setup` fills it in), so a deploy never lands on another account.
+  "account_id": "00000000000000000000000000000000",
+  "assets": {
+    "directory": "dist/client",
+    "binding": "ASSETS",
+    // `/calculator` serves calculator/index.html and `/calculator/` redirects to it: one address per page.
+    "html_handling": "drop-trailing-slash",
+    // Unknown addresses reach the Worker, which answers with the 404 page (or an image uploaded after the build).
+    "not_found_handling": "none",
+    // Page addresses, /api, /media, sitemap.xml and robots.txt go through the Worker (pages published since the
+    // build, redirects, www → niedieta.pl in src/worker/before.ts). Bundles, fonts and the build's own images are
+    // served straight from the static assets. No rules by extension: an image the client uploads in the panel
+    // lives under /media/ in KV, and only the Worker can serve it.
+    "run_worker_first": [
+      "/*",
+      "!/assets/*",
+      "!/_cms/*",
+      "!/fonts/*",
+      "!/brand/*",
+      "!/items/*",
+      "!/models/*",
+      "!/textures/*",
+      "!/favicon.ico",
+      "!/icon.png",
+      "!/apple-touch-icon.png"
+    ]
+  },
+  // Everything the client publishes: pages, settings, drafts, history, rendered pages.
+  // `npm run setup` (or `npx wrangler d1 create niedieta-cms`), then `npx wrangler d1 migrations apply DB --remote`.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "niedieta-cms",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
     }
+  ],
+  // Uploaded images (WebP). `npx wrangler kv namespace create niedieta-cms-media`.
+  "kv_namespaces": [{ "binding": "MEDIA", "id": "00000000000000000000000000000000" }],
+  // Converts uploads to WebP.
+  "images": { "binding": "IMAGES" },
+  // Section time windows (promotions): the cache is refreshed when needed.
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "observability": { "enabled": true }
 }

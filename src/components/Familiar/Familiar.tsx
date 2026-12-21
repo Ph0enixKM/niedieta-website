@@ -1,8 +1,16 @@
 import type { CSSProperties } from "react";
-import { SketchRing } from "@/components/Sketch/Sketch";
-import { PAINS, type PainIcon } from "@/content/site";
-import { rng } from "@/lib/sketch";
+import { defineSection, f, List, Text } from "@bizid/cms";
+import { SketchRing } from "../Sketch/Sketch.tsx";
+import { rng } from "../../lib/sketch.ts";
 import styles from "./Familiar.module.css";
+
+const ICONS = [
+    { value: "voices", label: "Dymki rozmowy" },
+    { value: "notes", label: "Notatki" },
+    { value: "heart", label: "Serce" },
+] as const;
+
+type PainIcon = (typeof ICONS)[number]["value"];
 
 const TILT = ["-2.4deg", "1.6deg", "-1.2deg"];
 
@@ -52,7 +60,7 @@ function Icon({ name }: { name: PainIcon }) {
     );
 }
 
-export default function Familiar() {
+function FamiliarView() {
     return (
         <section className={styles.familiar} aria-labelledby="znajomo-title">
             <div className={styles.beam} aria-hidden="true" />
@@ -63,27 +71,49 @@ export default function Familiar() {
                     ))}
                 </div>
                 <div className="container">
-                    <h2 id="znajomo-title" className={`h2 ${styles.title}`} data-reveal>
-                        Być może to o Tobie
-                    </h2>
+                    <Text field="title" as="h2" id="znajomo-title" className={`h2 ${styles.title}`} data-reveal="" />
 
-                    <ul className={styles.cards}>
-                        {PAINS.map((pain, i) => (
-                            <li key={pain.icon} data-reveal style={{ "--d": 120 + i * 130 } as CSSProperties}>
-                                <div className={styles.card} style={{ "--tilt": TILT[i] } as CSSProperties}>
+                    <List<{ icon: PainIcon }> field="pains" as="ul" itemAs="li" className={styles.cards}>
+                        {(pain, i) => (
+                            <div data-reveal="" style={{ "--d": 120 + i * 130 } as CSSProperties}>
+                                <div className={styles.card} style={{ "--tilt": TILT[i % TILT.length] } as CSSProperties}>
                                     <span className={styles.tape} aria-hidden="true" />
                                     <span className={styles.icon}>
                                         <SketchRing className={styles.ring} seed={20 + i} strokeWidth={2} delay={450 + i * 130} />
                                         <Icon name={pain.icon} />
                                     </span>
-                                    <p>{pain.text}</p>
+                                    <Text field="text" as="p" />
                                 </div>
-                            </li>
-                        ))}
-                    </ul>
+                            </div>
+                        )}
+                    </List>
                 </div>
             </div>
             <div className={`${styles.beam} ${styles.base}`} aria-hidden="true" />
         </section>
     );
 }
+
+export const FamiliarSection = defineSection({
+    type: "familiar",
+    label: "Być może to o Tobie",
+    description: "Karteczki przypięte do dębowej deski: z czym przychodzą podopieczne.",
+    fields: {
+        title: f.text({ label: "Tytuł", default: "Być może to o Tobie" }),
+        pains: f.list({
+            label: "Karteczki",
+            min: 1,
+            max: 6,
+            item: {
+                icon: f.select({ label: "Ikona", options: ICONS, default: "heart" }),
+                text: f.text({ label: "Tekst", multiline: true, default: "Nowa karteczka" }),
+            },
+            default: [
+                { icon: "voices", text: "Każdy mówi co innego i nie wiesz, kogo słuchać i co będzie dla Ciebie dobre." },
+                { icon: "notes", text: "Znasz wiele zaleceń, ale nie wiesz, jak je wdrożyć." },
+                { icon: "heart", text: "Chcesz zadbać o swoje zdrowie, ale bez podporządkowania temu całego życia." },
+            ],
+        }),
+    },
+    component: FamiliarView,
+});

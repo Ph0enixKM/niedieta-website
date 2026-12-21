@@ -1,6 +1,5 @@
-"use client";
-
 import { useEffect } from "react";
+import { useEditing } from "@bizid/cms";
 import styles from "./Berry.module.css";
 
 // Software rasterisers draw WebGL on the CPU: every berry frame then costs ~100 ms of main thread, which freezes
@@ -43,10 +42,13 @@ function afterLoadIdle(): Promise<void> {
  * Starts the 3D berries. three.js and the model load lazily once the page has loaded and gone idle, and only with
  * hardware-accelerated WebGL. The engine then
  * moves its canvas into the BerrySlot (or track) of whichever berry is on screen. Without fast WebGL the static berry
- * images inside each BerrySlot are shown instead.
+ * images inside each BerrySlot are shown instead. Never in the panel, which shows the still berries.
  */
 export default function BerryStage() {
+    const editing = useEditing();
+
     useEffect(() => {
+        if (editing) return;
         const html = document.documentElement;
         if (!document.querySelector("[data-berry]")) return;
         let cancelled = false;
@@ -67,7 +69,7 @@ export default function BerryStage() {
         canvas.setAttribute("aria-hidden", "true");
 
         afterLoadIdle()
-            .then(() => (cancelled ? Promise.reject(new Error("cancelled")) : import("./engine")))
+            .then(() => (cancelled ? Promise.reject(new Error("cancelled")) : import("./engine.ts")))
             .then(({ createBerryEngine }) => createBerryEngine(canvas, fallback))
             .then((engine) => {
                 if (cancelled) {
@@ -88,7 +90,7 @@ export default function BerryStage() {
             dispose?.();
             html.classList.remove("berry-live", "berry-fallback");
         };
-    }, []);
+    }, [editing]);
 
     return null;
 }

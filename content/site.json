@@ -1,0 +1,15 @@
+{
+  "homePage": "home",
+  "seo": {
+    "titleTemplate": "%s · NieDieta",
+    "defaultTitle": "NieDieta - Jedz jak lubisz i czuj się dobrze",
+    "description": "Dietetyczka kliniczna i psychodietetyczka Kinga Sobańska. Pomogę Ci lepiej poczuć się w swojej skórze - małymi krokami, z uwzględnieniem Twojego zdrowia. Konsultacje online, współpraca na 1, 3 i 6 miesięcy, plany posiłków w aplikacji i e-booki.",
+    "keywords": ["dietetyk online", "dietetyczka kliniczna", "psychodietetyk", "konsultacja dietetyczna", "jadłospis", "Kinga Sobańska"],
+    "ogImage": { "src": "/og.jpg", "alt": "NieDieta - Kinga Sobańska", "width": 1280, "height": 720 },
+    "favicon": { "src": "/icon.png", "alt": "" },
+    "noindex": false,
+    "meta": []
+  },
+  "redirects": [],
+  "tracking": { "ga4": "", "gtm": "", "metaPixel": "", "custom": [] }
+}

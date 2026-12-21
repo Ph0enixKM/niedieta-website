@@ -1,0 +1,10 @@
+{
+  "id": "calculator",
+  "title": "Kalkulator BMI, PPM i CPM",
+  "path": "/calculator",
+  "template": "calculator",
+  "seo": {
+    "description": "Policz swoje BMI, podstawową przemianę materii (PPM) i całkowitą przemianę materii (CPM). Kalkulator NieDiety - dietetyczki klinicznej Kingi Sobańskiej."
+  },
+  "sections": [{ "id": "calculator", "type": "calculator", "data": {} }]
+}

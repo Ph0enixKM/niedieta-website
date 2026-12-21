@@ -1,9 +1,9 @@
-"use client";
-
 import { useEffect, useRef, useState } from "react";
+import { List, Text, useEditing } from "@bizid/cms";
 import styles from "./Avodiet.module.css";
 
 interface Message {
+    _id: string;
     title: string;
     text: string;
 }
@@ -32,6 +32,34 @@ const SEND_LINE = 0.9;
  * sent), so nothing shifts; without JS or with reduced motion the whole thread just shows.
  */
 export default function AvodietChat({ messages }: { messages: readonly Message[] }) {
+    if (useEditing()) return <EditableThread />;
+    return <LiveChat messages={messages} />;
+}
+
+/** The panel: the whole thread, every message edited in place. */
+function EditableThread() {
+    return (
+        <>
+            <List field="messages" as="ol" itemAs="li" className={styles.thread} itemClassName={styles.message}>
+                {() => (
+                    <div className={styles.bubble}>
+                        <Text field="title" as="h3" />
+                        <Text field="text" as="p" />
+                    </div>
+                )}
+            </List>
+            <ol className={styles.thread}>
+                <li className={styles.reply} data-sent="">
+                    <span role="img" aria-label="Odpowiedź: zachwyt">
+                        {REPLY}
+                    </span>
+                </li>
+            </ol>
+        </>
+    );
+}
+
+function LiveChat({ messages }: { messages: readonly Message[] }) {
     const total = messages.length + 1;
     const slotRefs = useRef<(HTMLLIElement | null)[]>([]);
     const [sent, setSent] = useState(0);
@@ -104,7 +132,7 @@ export default function AvodietChat({ messages }: { messages: readonly Message[]
             <ol className={styles.thread}>
                 {messages.map((message, i) => (
                     <li
-                        key={message.title}
+                        key={message._id}
                         ref={(el) => {
                             slotRefs.current[i] = el;
                         }}

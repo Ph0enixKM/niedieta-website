@@ -1,7 +1,5 @@
-"use client";
-
 import type { ReactNode } from "react";
-import { useEvent } from "@/hooks/useEvent";
+import { usePromotion } from "../../lib/promo.ts";
 import styles from "./Price.module.css";
 
 const format = (value: number) =>
@@ -12,7 +10,8 @@ const format = (value: number) =>
 
 interface Props {
     amount: number;
-    period?: string;
+    /** E.g. "za 3 miesiące"; a field component in the sections, so the client edits it in place. */
+    period?: ReactNode;
     /** Hung on the currency, above "zł" - e.g. a savings tag. Position it absolutely (the currency is its containing block). */
     tag?: ReactNode;
     /** Services round the promo price to whole złoty, products keep the grosze. */
@@ -23,7 +22,8 @@ interface Props {
 }
 
 export default function Price({ amount, period, tag, rounding = "whole", discountable = true, size = "md", className }: Props) {
-    const event = useEvent();
+    const promotion = usePromotion();
+    const discount = promotion?.discount ?? 0;
     const classes = [styles.price, styles[size], className].filter(Boolean).join(" ");
 
     if (amount === 0) {
@@ -34,9 +34,9 @@ export default function Price({ amount, period, tag, rounding = "whole", discoun
         );
     }
 
-    const factor = 1 - event.discount / 100;
+    const factor = 1 - discount / 100;
     const discounted =
-        discountable && event.discount > 0
+        discountable && discount > 0
             ? rounding === "whole"
                 ? Math.round(amount * factor)
                 : Math.round(amount * factor * 100) / 100

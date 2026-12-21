@@ -7,7 +7,7 @@
     max-width: 780px;
 }
 
-.now {
+.title mark {
     position: relative;
     isolation: isolate;
     display: inline-block;
@@ -22,7 +22,7 @@
     color: var(--berry);
 }
 
-.now::before {
+.title mark::before {
     content: "";
     position: absolute;
     z-index: -1;
@@ -40,16 +40,26 @@
     color: var(--ink-soft);
 }
 
+/* one column; the lengths side by side get one each (explicit, so the panel's "add" button spans a row of its own) */
 .cards {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(18px, 2.2vw, 30px);
-    margin-top: clamp(84px, 9vw, 120px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(18px, 2.2cqw, 30px);
+    margin-top: clamp(84px, 9cqw, 120px);
     align-items: stretch;
 }
 
-.cards > div {
+.trio {
+    grid-template-columns: repeat(var(--variants, 3), minmax(0, 1fr));
+}
+
+.cards > div,
+.reveal {
     display: flex;
+}
+
+.reveal > * {
+    flex: 1;
 }
 
 /* phones get a single card with a length switch instead of the three lengths side by side */
@@ -60,9 +70,9 @@
 /* the app, below the cooperation lengths - as wide as one of them */
 .solo {
     grid-template-columns: minmax(0, 1fr);
-    max-width: calc((100% - 2 * clamp(18px, 2.2vw, 30px)) / 3);
+    max-width: calc((100% - 2 * clamp(18px, 2.2cqw, 30px)) / 3);
     margin-inline: auto;
-    margin-top: clamp(48px, 5vw, 72px);
+    margin-top: clamp(48px, 5cqw, 72px);
 }
 
 .ribbon {
@@ -84,7 +94,7 @@
     display: flex;
     flex-direction: column;
     width: 100%;
-    padding: 34px clamp(22px, 2.4vw, 34px) 30px;
+    padding: 34px clamp(22px, 2.4cqw, 34px) 30px;
     border-radius: 32px;
     background: var(--paper);
     border: 1px solid var(--line);
@@ -116,7 +126,7 @@
 .name {
     font-family: var(--font-title);
     font-weight: 400;
-    font-size: clamp(1.55rem, 2vw, 1.95rem);
+    font-size: clamp(1.55rem, 2cqw, 1.95rem);
     line-height: 1.12;
     letter-spacing: -0.005em;
     text-wrap: balance;
@@ -261,6 +271,50 @@
     animation-delay: calc(var(--i, 0) * 50ms);
 }
 
+.features li:nth-child(2) {
+    --i: 1;
+}
+
+.features li:nth-child(3) {
+    --i: 2;
+}
+
+.features li:nth-child(4) {
+    --i: 3;
+}
+
+.features li:nth-child(5) {
+    --i: 4;
+}
+
+.features li:nth-child(6) {
+    --i: 5;
+}
+
+.features li:nth-child(7) {
+    --i: 6;
+}
+
+.features li:nth-child(8) {
+    --i: 7;
+}
+
+.features li:nth-child(9) {
+    --i: 8;
+}
+
+.features li:nth-child(10) {
+    --i: 9;
+}
+
+.features li:nth-child(11) {
+    --i: 10;
+}
+
+.features li:nth-child(12) {
+    --i: 11;
+}
+
 .features svg {
     width: 22px;
     height: 22px;
@@ -288,9 +342,15 @@
     font-size: 0.86rem;
 }
 
-.trial span {
+.trial > span {
     flex: 1 1 100%;
     font-weight: 500;
+}
+
+.trialLinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
 .trial a {
@@ -329,9 +389,9 @@
     display: grid;
     grid-template-columns: minmax(0, 0.75fr) minmax(0, 2fr);
     align-items: center;
-    gap: clamp(24px, 4vw, 56px);
-    margin-top: clamp(64px, 7vw, 96px);
-    padding: clamp(24px, 3.2vw, 40px);
+    gap: clamp(24px, 4cqw, 56px);
+    margin-top: clamp(64px, 7cqw, 96px);
+    padding: clamp(24px, 3.2cqw, 40px);
     border-radius: 32px;
     color: var(--cream);
     background:
@@ -358,7 +418,7 @@
 .shelfTitle {
     font-family: var(--font-title);
     font-weight: 400;
-    font-size: clamp(1.8rem, 2.6vw, 2.3rem);
+    font-size: clamp(1.8rem, 2.6cqw, 2.3rem);
     line-height: 1.05;
     letter-spacing: -0.005em;
 }
@@ -373,6 +433,10 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 18px;
+}
+
+.books > li {
+    display: grid;
 }
 
 .book {
@@ -455,6 +519,7 @@
 
 @media (max-width: 900px) {
     .cards {
+        grid-auto-flow: row;
         grid-template-columns: minmax(0, 1fr);
         max-width: 560px;
         margin-inline: auto;
@@ -495,4 +560,9 @@
         gap: 14px;
         padding: 12px 14px 12px 12px;
     }
+}
+
+/* the panel: the lengths are edited on their own cards, so they show on phones too (above the switch card) */
+.offer[data-editing] .trio {
+    display: grid;
 }

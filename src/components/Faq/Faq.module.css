@@ -7,7 +7,7 @@
     display: grid;
     grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
     align-items: start;
-    gap: clamp(28px, 5vw, 80px);
+    gap: clamp(28px, 5cqw, 80px);
 }
 
 .item {
@@ -18,36 +18,38 @@
     border-top: 1px solid var(--line);
 }
 
-.item summary {
+.summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
     padding: 20px 0;
     font-family: var(--font-wide);
-    font-size: clamp(1.02rem, 1.3vw, 1.12rem);
+    font-size: clamp(1.02rem, 1.3cqw, 1.12rem);
     line-height: 1.4;
     cursor: pointer;
     list-style: none;
 }
 
-.item summary::-webkit-details-marker {
+.summary::-webkit-details-marker {
     display: none;
 }
 
-.item summary svg {
+.summary svg {
     flex-shrink: 0;
     width: 20px;
     height: 20px;
     transition: transform 0.2s ease;
 }
 
-.item[open] summary svg {
+.item[open] .summary svg,
+.item[data-open] .summary svg {
     transform: rotate(45deg);
 }
 
 .answer {
     display: grid;
+    align-content: start;
     gap: 12px;
     max-width: 62ch;
     padding-bottom: 24px;
@@ -58,4 +60,21 @@
     .inner {
         grid-template-columns: minmax(0, 1fr);
     }
+}
+
+.answer :where(ul, ol) {
+    padding-left: 1.2em;
+}
+
+.answer ul {
+    list-style: disc;
+}
+
+.answer ol {
+    list-style: decimal;
+}
+
+.answer a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }

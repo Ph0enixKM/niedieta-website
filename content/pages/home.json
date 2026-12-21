@@ -1,0 +1,19 @@
+{
+  "id": "home",
+  "title": "Strona główna",
+  "path": "/start",
+  "template": "home",
+  "seo": {},
+  "sections": [
+    { "id": "hero", "type": "hero", "data": {} },
+    { "id": "about", "type": "about", "data": {} },
+    { "id": "familiar", "type": "familiar", "data": {} },
+    { "id": "approach", "type": "approach", "data": {} },
+    { "id": "process", "type": "process", "data": {} },
+    { "id": "stories", "type": "stories", "data": {} },
+    { "id": "offer", "type": "offer", "data": {} },
+    { "id": "avodiet", "type": "avodiet", "data": {} },
+    { "id": "reels", "type": "reels", "data": {} },
+    { "id": "faq", "type": "faq", "data": {} }
+  ]
+}

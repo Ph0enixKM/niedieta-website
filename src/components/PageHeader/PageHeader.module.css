@@ -1,0 +1,68 @@
+.header {
+    position: relative;
+    padding: calc(var(--nav-h) + clamp(40px, 7vh, 80px)) 0 clamp(40px, 6cqw, 72px);
+}
+
+/* dotted notebook paper behind the heading, as on the calculator */
+.header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(41, 46, 76, 0.2) 1.1px, transparent 1.4px);
+    background-size: 26px 26px;
+    -webkit-mask-image: radial-gradient(ellipse 72% 70% at 32% 30%, #000 12%, transparent 72%);
+    mask-image: radial-gradient(ellipse 72% 70% at 32% 30%, #000 12%, transparent 72%);
+    pointer-events: none;
+}
+
+.header > :global(.container) {
+    position: relative;
+}
+
+.title {
+    max-width: 22ch;
+    margin-bottom: 20px;
+    font-family: var(--font-title);
+    font-weight: 400;
+    font-size: clamp(2.3rem, 4.8cqw, 3.9rem);
+    line-height: 1.05;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+}
+
+.title mark {
+    position: relative;
+    display: inline-block;
+    color: inherit;
+    font-family: var(--font-hand);
+    font-weight: 400;
+    font-size: var(--hand-in-title);
+    line-height: 0.75;
+    letter-spacing: -0.055em;
+    vertical-align: -0.1em;
+    white-space: nowrap;
+    padding-right: 0.08em;
+}
+
+.title mark::after {
+    content: "";
+    position: absolute;
+    left: 1%;
+    bottom: -0.14em;
+    width: 97%;
+    height: 0.3em;
+    background: var(--sky-deep);
+    -webkit-mask: var(--underline) 0 0 / 100% 100% no-repeat;
+    mask: var(--underline) 0 0 / 100% 100% no-repeat;
+}
+
+.lead {
+    max-width: 52ch;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}

@@ -7,7 +7,7 @@
 .beam {
     position: relative;
     z-index: 2;
-    height: clamp(26px, 2.6vw, 36px);
+    height: clamp(26px, 2.6cqw, 36px);
     background:
         /* lit top arris, shaded underside */
         linear-gradient(rgba(255, 224, 192, 0.2), rgba(255, 224, 192, 0) 2px),
@@ -25,10 +25,10 @@
 }
 
 .band {
-    --board-w: clamp(72px, 6.5vw, 92px);
+    --board-w: clamp(72px, 6.5cqw, 92px);
     position: relative;
     background: var(--espresso);
-    padding: clamp(36px, 4vw, 52px) 0;
+    padding: clamp(36px, 4cqw, 52px) 0;
     overflow: hidden;
 }
 
@@ -83,8 +83,13 @@
     position: relative;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(18px, 2.6vw, 36px);
-    margin-top: clamp(28px, 3.5vw, 44px);
+    gap: clamp(18px, 2.6cqw, 36px);
+    margin-top: clamp(28px, 3.5cqw, 44px);
+}
+
+/* the item's reveal wrapper passes the row's height on to the card */
+.cards > li > [data-reveal] {
+    height: 100%;
 }
 
 .card {
@@ -117,7 +122,7 @@
 
 .card p {
     font-family: var(--font-wide);
-    font-size: clamp(1.02rem, 1.3vw, 1.14rem);
+    font-size: clamp(1.02rem, 1.3cqw, 1.14rem);
     line-height: 1.55;
     text-wrap: pretty;
 }
