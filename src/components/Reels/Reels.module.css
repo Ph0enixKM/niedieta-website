@@ -34,8 +34,8 @@
 .list {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(16px, 2vw, 28px);
-    margin-top: clamp(32px, 4vw, 56px);
+    gap: clamp(16px, 2cqw, 28px);
+    margin-top: clamp(32px, 4cqw, 56px);
 }
 
 .frame {
@@ -69,7 +69,7 @@
     .list {
         grid-template-columns: none;
         grid-auto-flow: column;
-        grid-auto-columns: min(78vw, 320px);
+        grid-auto-columns: min(78cqw, 320px);
         margin-inline: calc(var(--gutter) * -1);
         padding-inline: var(--gutter);
         overflow-x: auto;

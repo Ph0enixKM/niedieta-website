@@ -1,31 +1,31 @@
 {
   "name": "niedieta",
-  "version": "0.1.0",
   "private": true,
+  "type": "module",
+  "workspaces": ["cms"],
   "scripts": {
-    "dev": "next dev",
-    "build": "opennextjs-cloudflare build",
-    "start": "next start",
-    "lint": "next lint",
-    "test": "node --test \"src/lib/**/*.test.mjs\"",
-    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
-    "cf-typegen": "wrangler types --env-interface CloudflareEnv --include-runtime false cloudflare-env.d.ts"
+    "prepare": "git config core.hooksPath cms/githooks || true",
+    "dev": "node cms/src/cli/cli.ts dev",
+    "build": "node cms/src/cli/cli.ts build",
+    "check": "node cms/src/cli/cli.ts check",
+    "setup": "node cms/src/cli/cli.ts setup",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"src/**/*.test.ts\"",
+    "preview": "npm run build && wrangler dev --port 8787",
+    "deploy": "npm run build && wrangler d1 migrations apply DB --remote && wrangler deploy"
   },
   "dependencies": {
-    "@opennextjs/cloudflare": "^1.20.11",
-    "next": "^16.3.8",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
+    "@bizid/cms": "*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "three": "^0.186.1"
   },
   "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@types/three": "^0.186.0",
-    "typescript": "^5",
-    "wrangler": "^4.148.0"
+    "typescript": "^5.9.3",
+    "wrangler": "^4.169.0"
   }
 }

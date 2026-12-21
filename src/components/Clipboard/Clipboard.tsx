@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef } from "react";
-import Clip from "./Clip";
+import Clip from "./Clip.tsx";
 import styles from "./Clipboard.module.css";
 
 interface Props extends ComponentPropsWithoutRef<"div"> {

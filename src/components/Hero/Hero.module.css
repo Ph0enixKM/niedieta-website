@@ -1,9 +1,9 @@
 .hero {
-    /* everything scales in vw with the photo, up to 1920px: past that she keeps her size at the left edge */
+    /* everything scales with the viewport width (cqw: the phone sheet in the panel) with the photo, up to 1920px: past that she keeps her size at the left edge */
     position: relative;
     display: flex;
     /* tall enough for the composition, but capped so the photo stays cropped around her waist */
-    min-height: max(min(58vw, 1114px), min(100svh, calc(var(--nav-h) + min(72vw, 1382px))));
+    min-height: max(min(58cqw, 1114px), min(100svh, calc(var(--nav-h) + min(72cqw, 1382px))));
     overflow: clip;
 }
 
@@ -22,17 +22,13 @@
 }
 
 .photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
     object-fit: cover;
     object-position: 50% 23%;
-}
-
-.full {
-    opacity: 0;
-    transition: opacity 0.4s ease;
-}
-
-.fullLoaded {
-    opacity: 1;
 }
 
 .inner {
@@ -40,7 +36,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    padding: calc(var(--nav-h) + 12px) max(7.4vw, calc(142px + (100vw - 1920px) / 2)) clamp(32px, 5vw, 72px) 40vw;
+    padding: calc(var(--nav-h) + 12px) max(7.4cqw, calc(142px + (100cqw - 1920px) / 2)) clamp(32px, 5cqw, 72px) 40cqw;
     text-align: right;
 }
 
@@ -49,7 +45,7 @@
     z-index: 2;
     font-family: var(--font-title);
     font-weight: 400;
-    font-size: min(5vw, 96px);
+    font-size: min(5cqw, 96px);
     line-height: 1.08;
     letter-spacing: -0.005em;
 }
@@ -63,7 +59,9 @@
     animation-delay: 0.22s;
 }
 
-.word {
+/* a word marked in a row: written in Kinga's hand, one after another (--w) */
+.line mark {
+    --w: 0;
     position: relative;
     display: inline-block;
     font-family: var(--font-hand);
@@ -80,22 +78,28 @@
     animation-delay: calc(0.55s + var(--w) * 0.85s);
 }
 
-/* behind the letters: the word's clip-path makes it a stacking context, so this stays above the page */
-.underline {
+.row:nth-child(2) .line mark {
+    --w: 1;
+}
+
+.row:nth-child(3) .line mark {
+    --w: 2;
+}
+
+/* the first row's word is underlined by hand (--underline, set on the line), drawn in once it is written;
+   behind the letters: the word's clip-path makes it a stacking context, so this stays above the page */
+.row:first-child .line mark::after {
+    content: "";
     position: absolute;
     z-index: -1;
     left: 1%;
     bottom: -0.12em;
     width: 97%;
     height: 0.3em;
-    color: var(--sky-deep);
-    overflow: visible;
-}
-
-.underline path {
-    stroke-width: 5;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
+    background: var(--sky-deep);
+    -webkit-mask: var(--underline) 0 0 / 100% 100% no-repeat;
+    mask: var(--underline) 0 0 / 100% 100% no-repeat;
+    clip-path: inset(-50% 100% -50% 0);
     animation: draw 0.9s var(--ease-in-out) forwards 2.45s;
 }
 
@@ -107,7 +111,7 @@
 
 .lead {
     /* stops short of her arm, which moves with the viewport width */
-    max-width: min(34ch, 30vw);
+    max-width: min(34ch, 30cqw);
     margin-left: auto;
     color: var(--ink);
     animation: rise 1s var(--ease-out) both 0.5s;
@@ -140,7 +144,7 @@
 
 @keyframes draw {
     to {
-        stroke-dashoffset: 0;
+        clip-path: inset(-50% 0 -50% 0);
     }
 }
 
@@ -152,8 +156,8 @@
 
 @media (max-width: 900px) {
     .hero {
-        --photo-top: calc(var(--nav-h) + 19vw + 32px);
-        --photo-h: clamp(420px, 117vw, 860px);
+        --photo-top: calc(var(--nav-h) + 19cqw + 32px);
+        --photo-h: clamp(420px, 117cqw, 860px);
         min-height: 0;
     }
 
@@ -161,7 +165,7 @@
         inset: var(--photo-top) 0 auto;
         width: 100%;
         height: var(--photo-h);
-        --mask: linear-gradient(to bottom, transparent, #000 12vw, #000 78%, transparent 94%);
+        --mask: linear-gradient(to bottom, transparent, #000 12cqw, #000 78%, transparent 94%);
     }
 
     .photo img {
@@ -169,17 +173,17 @@
     }
 
     .inner {
-        padding: calc(var(--nav-h) + 32px) clamp(20px, 5vw, 40px) clamp(32px, 5vw, 72px);
+        padding: calc(var(--nav-h) + 32px) clamp(20px, 5cqw, 40px) clamp(32px, 5cqw, 72px);
         text-align: left;
     }
 
     .title {
-        font-size: 11vw;
+        font-size: 11cqw;
     }
 
     .copy {
-        /* the title's two rows take 23.8vw; the lead starts on the photo's faded lower edge */
-        margin-top: calc(var(--photo-h) + 19vw - 23.8vw - 6vw);
+        /* the title's two rows take 23.8cqw; the lead starts on the photo's faded lower edge */
+        margin-top: calc(var(--photo-h) + 19cqw - 23.8cqw - 6cqw);
     }
 
     .lead {
@@ -200,13 +204,13 @@
         animation: none;
     }
 
-    .word {
+    .line mark {
         animation: none;
         clip-path: none;
     }
 
-    .underline path {
-        animation: none !important;
-        stroke-dashoffset: 0;
+    .row:first-child .line mark::after {
+        animation: none;
+        clip-path: none;
     }
 }

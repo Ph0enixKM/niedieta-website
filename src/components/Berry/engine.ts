@@ -180,7 +180,9 @@ class Mascot implements Actor {
     private v = new THREE.Vector3();
     private ground = new THREE.Vector3();
 
-    constructor(private el: HTMLElement, kit: Kit) {
+    private el: HTMLElement;
+    constructor(el: HTMLElement, kit: Kit) {
+        this.el = el;
         this.berry = new THREE.Mesh(kit.geometry, kit.material);
         this.group.add(this.berry);
         this.group.visible = false;
@@ -324,7 +326,11 @@ class Topper implements Actor {
     private nextHop = 4;
     private v = new THREE.Vector3();
 
-    constructor(private el: HTMLElement, private kit: Kit) {
+    private el: HTMLElement;
+    private kit: Kit;
+    constructor(el: HTMLElement, kit: Kit) {
+        this.el = el;
+        this.kit = kit;
         this.material = kit.material.clone();
         this.material.clippingPlanes = [this.clip];
         this.berry = new THREE.Mesh(kit.geometry, this.material);
@@ -554,7 +560,9 @@ class Roller implements Actor {
     private pa = { x: 0, y: 0 };
     private pb = { x: 0, y: 0 };
 
-    constructor(private el: HTMLElement, kit: Kit) {
+    private el: HTMLElement;
+    constructor(el: HTMLElement, kit: Kit) {
+        this.el = el;
         this.berry = new THREE.Mesh(kit.geometry, kit.material);
         this.group.add(this.berry);
         this.group.visible = false;

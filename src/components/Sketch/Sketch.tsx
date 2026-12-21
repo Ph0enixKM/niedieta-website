@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { markerBlob, roughEdge, sketchLine, sketchLoop, sketchRing } from "@/lib/sketch";
+import { markerBlob, roughEdge, sketchLine, sketchLoop, sketchRing } from "../../lib/sketch.ts";
 
 // Hand-drawn SVG decorations. Strokes marked with data-draw animate in when scrolled into view
 // (see globals.css); pass `draw={false}` for ones animated by their parent instead.

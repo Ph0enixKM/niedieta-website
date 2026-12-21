@@ -10,8 +10,13 @@
 .list {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(20px, 2.6vw, 36px);
-    margin-top: clamp(40px, 5vw, 64px);
+    gap: clamp(20px, 2.6cqw, 36px);
+    margin-top: clamp(40px, 5cqw, 64px);
+}
+
+/* the item's reveal wrapper passes the row's height on to the card */
+.list > li > [data-reveal] {
+    height: 100%;
 }
 
 .card {
@@ -123,20 +128,6 @@
     color: var(--ink-soft);
 }
 
-.placeholder {
-    position: absolute;
-    top: -12px;
-    right: 18px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: #fff3c4;
-    border: 1px dashed #b89a2f;
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: #6b5610;
-}
 
 @media (max-width: 900px) {
     .list {

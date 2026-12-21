@@ -11,7 +11,7 @@
     display: grid;
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     align-items: center;
-    gap: clamp(40px, 7vw, 110px);
+    gap: clamp(40px, 7cqw, 110px);
 }
 
 /* the photo pinned up like a print: taped to the page, slightly askew */
@@ -56,8 +56,9 @@
     box-shadow: 0 2px 6px -3px rgba(6, 3, 1, 0.35);
 }
 
-.name {
+.title mark {
     display: inline-block;
+    color: inherit;
     font-family: var(--font-hand);
     font-weight: 400;
     font-size: var(--hand-in-title);
@@ -75,7 +76,7 @@
 
 /* the messenger: Kinga's messages on her side of the thread, in blue bubbles (so berry ink) */
 .chat {
-    margin-top: clamp(28px, 3.5vw, 40px);
+    margin-top: clamp(28px, 3.5cqw, 40px);
     max-width: 430px;
     border-radius: var(--round);
     background: var(--paper);

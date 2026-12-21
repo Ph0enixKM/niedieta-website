@@ -7,7 +7,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(56px, 7vw, 92px);
+    gap: clamp(56px, 7cqw, 92px);
 }
 
 .head {
@@ -16,28 +16,42 @@
 }
 
 .nodiet {
-    font-size: clamp(1.9rem, 3.6vw, 3rem);
+    font-size: clamp(1.9rem, 3.6cqw, 3rem);
 }
 
-.struck {
+/* the marked words: struck through by hand (--strike, set on the title), drawn in once the title is in view */
+.nodiet mark {
     position: relative;
     white-space: nowrap;
 }
 
-.strike {
+.nodiet mark::after {
+    content: "";
     position: absolute;
     left: -8%;
     top: 36%;
     width: 116%;
     height: 0.42em;
-    color: var(--sky-deep);
-    overflow: visible;
+    background: var(--sky-deep);
+    -webkit-mask: var(--strike) 0 0 / 100% 100% no-repeat;
+    mask: var(--strike) 0 0 / 100% 100% no-repeat;
     pointer-events: none;
 }
 
-.strike path {
-    stroke-width: 7;
-    --draw-duration: 0.7s;
+:global(.js) .nodiet mark::after {
+    clip-path: inset(-50% 100% -50% 0);
+    transition: clip-path 0.7s var(--ease-in-out) 0.7s;
+}
+
+:global(.js) .nodiet[data-inview] mark::after {
+    clip-path: inset(-50% 0 -50% 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :global(.js) .nodiet mark::after {
+        clip-path: none;
+        transition: none;
+    }
 }
 
 .copy {
@@ -52,7 +66,7 @@
     margin-bottom: 10px;
     font-family: var(--font-title);
     font-weight: 400;
-    font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+    font-size: clamp(1.35rem, 2.2cqw, 1.7rem);
     line-height: 1.15;
     letter-spacing: -0.005em;
     text-wrap: balance;
@@ -65,7 +79,7 @@
     min-height: var(--rule);
     padding: 10px 0;
     font-family: var(--font-wide);
-    font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+    font-size: clamp(0.98rem, 1.3cqw, 1.08rem);
     border-bottom: 1.5px solid color-mix(in srgb, var(--sky) 75%, transparent);
 }
 

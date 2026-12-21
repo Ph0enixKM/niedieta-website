@@ -17,7 +17,6 @@ interface Props {
 export default function BerrySlot({ kind, className, style }: Props) {
     return (
         <div data-berry={kind} className={[styles.slot, className].filter(Boolean).join(" ")} style={style} aria-hidden="true">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
                 className={styles.fallback}
                 src="/brand/berry-192.webp"

@@ -1,10 +1,14 @@
-"use client";
-
 import { useEffect, useRef, useState } from "react";
 import styles from "./Reels.module.css";
 
 // how far ahead of the viewport a reel starts loading
 const LOAD_AHEAD = "300px";
+
+/** The reel's id from what the client pasted: the id itself, or a link to the reel (…/reel/<id>/…). */
+export function reelId(value: string) {
+    const match = /\/(?:reels?|p)\/([\w-]+)/.exec(value);
+    return (match ? match[1] : value).trim();
+}
 
 /** Instagram's player for one reel. Nothing is requested from Instagram until the frame nears the viewport. */
 export default function ReelEmbed({ id, title }: { id: string; title: string }) {
@@ -25,13 +29,13 @@ export default function ReelEmbed({ id, title }: { id: string; title: string }) 
         );
         io.observe(frame);
         return () => io.disconnect();
-    }, []);
+    }, [id]);
 
     return (
         <div ref={frameRef} className={styles.frame} data-loaded={loaded || undefined}>
             {near && (
                 <iframe
-                    src={`https://www.instagram.com/reel/${id}/embed/`}
+                    src={`https://www.instagram.com/reel/${encodeURIComponent(id)}/embed/`}
                     title={`Rolka na Instagramie: ${title}`}
                     loading="lazy"
                     allow="encrypted-media; picture-in-picture; web-share"

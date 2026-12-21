@@ -1,4 +1,4 @@
-import type { SVGProps } from "react";
+import type { JSX, SVGProps } from "react";
 
 type IconProps = SVGProps<SVGSVGElement>;
 
@@ -102,8 +102,17 @@ export function YouTubeIcon(props: IconProps) {
     );
 }
 
-export const SOCIAL_ICONS = {
-    Instagram: InstagramIcon,
-    TikTok: TikTokIcon,
-    YouTube: YouTubeIcon,
-} as const;
+/** The networks a profile in the footer can be on, each with its icon. */
+export const SOCIAL_NETWORKS = [
+    { value: "instagram", label: "Instagram" },
+    { value: "tiktok", label: "TikTok" },
+    { value: "youtube", label: "YouTube" },
+] as const;
+
+export type SocialNetwork = (typeof SOCIAL_NETWORKS)[number]["value"];
+
+export const SOCIAL_ICONS: Record<SocialNetwork, (props: IconProps) => JSX.Element> = {
+    instagram: InstagramIcon,
+    tiktok: TikTokIcon,
+    youtube: YouTubeIcon,
+};

@@ -1,13 +1,10 @@
-"use client";
-
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { HandHeart, SketchRing } from "@/components/Sketch/Sketch";
-import { STEPS } from "@/content/site";
-import { rng, smoothPath } from "@/lib/sketch";
+import { defineSection, f, List, Text, useEditing, useValues } from "@bizid/cms";
+import { HandHeart, SketchRing } from "../Sketch/Sketch.tsx";
+import { rng, smoothPath } from "../../lib/sketch.ts";
 import styles from "./Process.module.css";
 
 // Keep in sync with Process.module.css
-const WIDE = "(min-width: 900px)";
 const PIN = "(min-width: 900px) and (min-height: 660px)";
 const TRACK_H = 150;
 
@@ -29,11 +26,15 @@ interface Geometry {
 }
 
 /**
- * "How we'd work together": a hand-drawn track connects the four steps and the 3D berry
+ * "How we'd work together": a hand-drawn track connects the steps and the 3D berry
  * (see Berry/engine.ts → Roller) travels along it with the scroll. The track is measured
- * from the rendered step markers, so it always passes exactly through them.
+ * from the rendered step markers, so it always passes exactly through them. Whether it runs
+ * across or down follows the layout CSS gave the steps (in the panel too, where the phone
+ * preview is narrow while the window is not). The panel shows the section unpinned.
  */
-export default function Process() {
+function ProcessView() {
+    const { steps } = useValues<{ steps: { _id: string }[] }>();
+    const editing = useEditing();
     const boardRef = useRef<HTMLDivElement>(null);
     const pathRef = useRef<SVGPathElement>(null);
     const [geo, setGeo] = useState<Geometry | null>(null);
@@ -41,7 +42,6 @@ export default function Process() {
     useEffect(() => {
         const board = boardRef.current;
         if (!board) return;
-        const wideQuery = window.matchMedia(WIDE);
         const pinQuery = window.matchMedia(PIN);
 
         // layout offsets ignore transforms, so the reveal animation can't skew the measurement
@@ -62,8 +62,10 @@ export default function Process() {
             const anchors = Array.from(board.querySelectorAll<HTMLElement>("[data-station]")).map(centreWithin);
             if (!anchors.length || b.width === 0) return;
             const rand = rng(7);
+            // steps side by side (wide layouts) or one under another
+            const across = anchors.length > 1 ? Math.abs(anchors[1].y - anchors[0].y) < 4 : b.width >= 820;
 
-            if (wideQuery.matches) {
+            if (across) {
                 const lineY = TRACK_H - 24;
                 const endX = b.width - 150;
                 const startX = Math.max(6, anchors[0].x - 56);
@@ -84,7 +86,7 @@ export default function Process() {
                     start: { x: startX, y: lineY },
                     end: { x: endX, y: lineY - 2 },
                     orientation: "h",
-                    mode: pinQuery.matches ? "pin" : "scrub",
+                    mode: pinQuery.matches && !editing ? "pin" : "scrub",
                     radius: Math.round(Math.min(32, Math.max(24, b.width / 40))),
                 });
             } else {
@@ -116,15 +118,15 @@ export default function Process() {
         compute();
         const ro = new ResizeObserver(compute);
         ro.observe(board);
-        wideQuery.addEventListener("change", compute);
+        // the steps' own size changes when their text does (or the layout switches between across and down)
+        board.querySelectorAll("[data-station]").forEach((station) => ro.observe(station));
         pinQuery.addEventListener("change", compute);
         document.fonts?.ready.then(compute);
         return () => {
             ro.disconnect();
-            wideQuery.removeEventListener("change", compute);
             pinQuery.removeEventListener("change", compute);
         };
-    }, []);
+    }, [editing, steps.length]);
 
     // Once the path is in the DOM, record how far along it each station sits (the engine reads these).
     useLayoutEffect(() => {
@@ -150,19 +152,15 @@ export default function Process() {
     }, [geo]);
 
     return (
-        <section id="wspolpraca" className={styles.process} data-berry-scroll aria-labelledby="wspolpraca-title">
+        <section id="wspolpraca" className={styles.process} data-berry-scroll data-editing={editing || undefined} aria-labelledby="wspolpraca-title">
             <div className={styles.sticky}>
                 <div className={`container ${styles.inner}`}>
                     <header className={styles.header}>
-                        <h2 id="wspolpraca-title" className="h2" data-reveal style={{ "--d": 80 } as CSSProperties}>
-                            Jak wyglądałaby nasza współpraca?
-                        </h2>
-                        <p className={styles.sub} data-reveal style={{ "--d": 160 } as CSSProperties}>
-                            Małe kroki, które prowadzą do trwałej zmiany.
-                        </p>
+                        <Text field="title" as="h2" id="wspolpraca-title" className="h2" data-reveal="" style={{ "--d": 80 } as CSSProperties} />
+                        <Text field="sub" as="p" className={styles.sub} data-reveal="" style={{ "--d": 160 } as CSSProperties} />
                     </header>
 
-                    <div ref={boardRef} className={styles.board} data-berry="process">
+                    <div ref={boardRef} className={styles.board} data-berry="process" style={{ "--count": steps.length } as CSSProperties}>
                         <svg
                             className={styles.track}
                             viewBox={geo ? `0 0 ${geo.w} ${geo.h}` : undefined}
@@ -181,26 +179,20 @@ export default function Process() {
                             )}
                         </svg>
 
-                        <ol className={styles.steps}>
-                            {STEPS.map((step, i) => (
-                                <li
-                                    key={step.title}
-                                    className={styles.step}
-                                    data-step={i}
-                                    data-reveal
-                                    style={{ "--d": 120 + i * 110 } as CSSProperties}
-                                >
+                        <List field="steps" as="ol" itemAs="li" className={styles.steps}>
+                            {(_step, i) => (
+                                <div className={styles.step} data-step={i} data-reveal="" style={{ "--d": 120 + i * 110 } as CSSProperties}>
                                     <span className={styles.num} data-station="">
                                         <SketchRing className={styles.ring} seed={31 + i} strokeWidth={2.2} draw={false} />
                                         <span className={styles.digit}>{i + 1}</span>
                                     </span>
                                     <div>
-                                        <h3>{step.title}</h3>
-                                        <p>{step.text}</p>
+                                        <Text field="title" as="h3" />
+                                        <Text field="text" as="p" />
                                     </div>
-                                </li>
-                            ))}
-                        </ol>
+                                </div>
+                            )}
+                        </List>
 
                         {geo && (
                             <div
@@ -209,7 +201,7 @@ export default function Process() {
                                 data-track-end=""
                             >
                                 <HandHeart className={styles.heart} draw={false} />
-                                <span>efekty, które zostają</span>
+                                <Text field="goal" />
                             </div>
                         )}
 
@@ -225,3 +217,33 @@ export default function Process() {
         </section>
     );
 }
+
+export const ProcessSection = defineSection({
+    type: "process",
+    label: "Jak wygląda współpraca",
+    description: "Kroki współpracy na odręcznej ścieżce, po której toczy się jagoda.",
+    fields: {
+        title: f.text({ label: "Tytuł", default: "Jak wyglądałaby nasza współpraca?" }),
+        sub: f.text({ label: "Podtytuł", default: "Małe kroki, które prowadzą do trwałej zmiany." }),
+        steps: f.list({
+            label: "Kroki",
+            min: 2,
+            max: 6,
+            item: {
+                title: f.text({ label: "Tytuł kroku", default: "Nowy krok" }),
+                text: f.text({ label: "Opis", multiline: true }),
+            },
+            default: [
+                { title: "Poznajemy się", text: "Ustalamy cele, analizujemy Twoje potrzeby, styl życia i wyniki badań." },
+                {
+                    title: "Ustalamy plan działania",
+                    text: "Dostajesz indywidualny plan i zalecenia dopasowane do Twojej codzienności, a nie odwrotnie.",
+                },
+                { title: "Wdrażasz zmiany z moim wsparciem", text: "Krok po kroku, z konsultacjami kontrolnymi i kontaktem ze mną w aplikacji." },
+                { title: "Utrwalasz nawyki", text: "Uczysz się samodzielnie podejmować decyzje i cieszysz się efektami na dłużej." },
+            ],
+        }),
+        goal: f.text({ label: "Meta ścieżki", default: "efekty, które zostają" }),
+    },
+    component: ProcessView,
+});

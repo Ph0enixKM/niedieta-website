@@ -1,0 +1,30 @@
+{
+  "main": [
+    { "id": "m-about", "label": "O mnie", "href": "/#o-mnie" },
+    { "id": "m-process", "label": "Współpraca", "href": "/#wspolpraca" },
+    { "id": "m-offer", "label": "Oferta", "href": "/#oferta" },
+    { "id": "m-reels", "label": "Rolki", "href": "/#rolki" },
+    { "id": "m-faq", "label": "FAQ", "href": "/#faq" }
+  ],
+  "footer": [
+    {
+      "id": "na-skroty",
+      "label": "Na skróty",
+      "href": "",
+      "children": [
+        { "id": "f-about", "label": "O mnie", "href": "/#o-mnie" },
+        { "id": "f-process", "label": "Współpraca", "href": "/#wspolpraca" },
+        { "id": "f-offer", "label": "Oferta", "href": "/#oferta" },
+        { "id": "f-reels", "label": "Rolki", "href": "/#rolki" },
+        { "id": "f-faq", "label": "FAQ", "href": "/#faq" },
+        { "id": "f-calculator", "label": "Kalkulator", "href": "page:calculator" }
+      ]
+    },
+    { "id": "obserwuj", "label": "Obserwuj", "href": "", "children": [] },
+    { "id": "kontakt", "label": "Kontakt", "href": "", "children": [] }
+  ],
+  "legal": [
+    { "id": "l-terms", "label": "Regulamin", "href": "https://www.naffy.io/niedieta/terms", "newTab": true },
+    { "id": "l-privacy", "label": "Polityka prywatności", "href": "https://www.naffy.io/niedieta/privacy", "newTab": true }
+  ]
+}
